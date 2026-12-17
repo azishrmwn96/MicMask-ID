@@ -1,0 +1,51 @@
+name: Build MicMask-ID
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pulihkan aset biner dari upstream Taocrypt/MicMask
+        run: |
+          git clone --depth 1 https://github.com/Taocrypt/MicMask.git /tmp/upstream
+          cd /tmp/upstream
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ ! -f "$GITHUB_WORKSPACE/$f" ]; then
+              mkdir -p "$GITHUB_WORKSPACE/$(dirname "$f")"
+              cp "$f" "$GITHUB_WORKSPACE/$f"
+              echo "restored $f"
+            fi
+          done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools ndk;28.2.13676358 cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build APK debug arm64
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/micmask-id-debug.apk
+          ls -lh dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: micmask-id-debug
+          path: dist/micmask-id-debug.apk
+      - name: Terbitkan Release id-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view id-latest >/dev/null 2>&1; then
+            gh release upload id-latest dist/micmask-id-debug.apk --clobber
+          else
+            gh release create id-latest dist/micmask-id-debug.apk --title "MicMask-ID (Bahasa Indonesia)" --notes "APK debug arm64 MicMask versi Bahasa Indonesia. Fork terjemahan dari Taocrypt/MicMask, GPL-3.0."
+          fi
