@@ -1,0 +1,2263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">MicMask — 安卓原生实时 AI 变声 · 无需 Root · 开源免费</title>
+<meta data-i18n-attr="content:meta.desc" name="description" content="MicMask 是安卓端原生实时 AI 变声软件：借助 Shizuku 直接注入系统麦克风，无需 Root、不用虚拟机；RVC 模型在手机本地推理，录音不上传。开源免费，GPL-3.0。">
+<link rel="canonical" href="https://micmask.taocrypt.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://micmask.taocrypt.com/">
+<link rel="alternate" hreflang="en" href="https://micmask.taocrypt.com/en">
+<link rel="alternate" hreflang="x-default" href="https://micmask.taocrypt.com/">
+<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN" data-i18n-attr="content:meta.ogLocale">
+<meta property="og:url" content="https://micmask.taocrypt.com/">
+<meta property="og:title" content="MicMask · 安卓实时 AI 变声" data-i18n-attr="content:meta.ogTitle">
+<meta data-i18n-attr="content:meta.ogDesc" property="og:description" content="把你的声音，实时换一副。无需 Root，不用虚拟机，声音只在你的手机里变。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="MicMask, 安卓变声器, 实时变声, AI 变声, RVC 变声, 手机变声器, 免 Root 变声, Shizuku 变声, QQ 变声, 微信变声, 游戏变声, 开源变声器, Android voice changer, real-time voice changer">
+<meta name="author" content="Taocrypt">
+<meta name="application-name" content="MicMask">
+<meta property="og:site_name" content="MicMask">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://micmask.taocrypt.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MicMask：安卓原生实时 AI 变声，无需 Root，开源免费">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://micmask.taocrypt.com/og.png">
+<meta name="twitter:title" content="MicMask · 安卓实时 AI 变声" data-i18n-attr="content:meta.ogTitle">
+<meta name="twitter:description" content="把你的声音，实时换一副。无需 Root，不用虚拟机，声音只在你的手机里变。" data-i18n-attr="content:meta.ogDesc">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MicMask",
+  "alternateName": [
+   "MicMask 变声器",
+   "MicMask 实时变声"
+  ],
+  "url": "https://micmask.taocrypt.com/",
+  "image": "https://micmask.taocrypt.com/og.png",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Voice changer",
+  "operatingSystem": "Android 8.0+",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "CNY"
+  },
+  "downloadUrl": "https://github.com/Taocrypt/MicMask/releases/latest",
+  "installUrl": "https://github.com/Taocrypt/MicMask/releases/latest",
+  "codeRepository": "https://github.com/Taocrypt/MicMask",
+  "author": {
+   "@type": "Person",
+   "name": "Taocrypt",
+   "url": "https://github.com/Taocrypt"
+  },
+  "description": "安卓端原生实时 AI 变声软件：借助 Shizuku 直接注入系统麦克风，无需 Root、不用虚拟机；RVC 模型在手机本地推理，录音不上传。开源免费，GPL-3.0。",
+  "featureList": [
+   "AI 实时变声（RVC 流式推理）",
+   "Shizuku 注入系统麦克风，QQ、微信、游戏直接可用",
+   "普通变声与声线预设",
+   "虚拟声卡与音效包送麦",
+   "文件变声",
+   "文字转语音"
+  ],
+  "inLanguage": [
+   "zh-CN",
+   "en"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "MicMask",
+  "url": "https://micmask.taocrypt.com/",
+  "inLanguage": [
+   "zh-CN",
+   "en"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "需要 ROOT 吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "不需要。MicMask 借助 Shizuku 拿到的 shell 权限工作，手机无需解锁 Bootloader 或刷机。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "对手机有什么要求？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "64 位 Android 手机，安装需要 Android 8.0 及以上，Shizuku 注入模式需要 Android 10 及以上。AI 实时变声对算力要求较高：骁龙 8 Gen 3、天玑 9400（开 NPU）等旗舰可以跑标准档，中端芯片建议用省电档 0.5 秒。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "需要把 QQ 装进虚拟机吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "不需要。原应用直接使用，MicMask 自动识别正在录音的目标应用并接管麦克风。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "收费吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "免费，并且以 GPL-3.0 协议开源。赞助完全自愿，不影响任何功能。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "会上传我的声音吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "不会。全部为本地推理，音频不离开你的手机。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "没有 Shizuku 能用吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "可以用普通模式（外放 / 录播回退），但效果有限，实时通话场景仍建议配合 Shizuku。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "怎么反馈问题？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "在 App 的日志页导出日志，加 QQ 群 780988679 或腾讯频道 MicMask001（https://pd.qq.com/s/0u1o5c1sow?b=9），或到 GitHub Issues 提交，附上日志更好定位问题。"
+    }
+   }
+  ]
+ }
+]
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="vendor/liquid-glass.js" defer></script>
+<style>
+:root {
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --surface-faint: #FAFBFC;
+  --fill: #EDEFF2;
+  --fill-faint: #F7F8FA;
+  --text: #16181D;
+  --text-2: #5A6069;
+  --text-3: #8A9098;
+  --divider: #E9EBEF;
+  --agent: #2F6BB0;
+  --agent-light: #E9F1F9;
+  --success: #3E7D5C;
+  --success-light: #EAF3EE;
+  --ink: #16181D;
+  --on-ink: #FFFFFF;
+  --g1: #4F7CFF; --g2: #8E6BFF; --g3: #E56BD6;
+  --g4: #FF8A6B; --g5: #FFC56B; --g6: #45C4F0;
+  --radius: 28px;
+  --max: 1120px;
+  --shadow-float: 0 18px 50px -12px rgba(22,24,29,.22);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC",
+          "MiSans", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1114; --surface: #1A1D22; --surface-faint: #1E2127;
+    --fill: #262A31; --fill-faint: #20242A;
+    --text: #EEF0F3; --text-2: #A4AAB3; --text-3: #7A818B; --divider: #2A2E35;
+    --agent: #7FB0E8; --agent-light: #1C2A3A;
+    --success: #6FC39A; --success-light: #17291F;
+    --ink: #EEF0F3; --on-ink: #16181D;
+    --shadow-float: 0 18px 50px -12px rgba(0,0,0,.6);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65;
+  color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+img, svg { display: block; }
+code { font-family: var(--mono); font-size: .88em; background: var(--fill); padding: 1px 6px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+[id] { scroll-margin-top: 76px; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+}
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; font-size: 18px; white-space: nowrap; }
+.brand .mark { width: 26px; height: 26px; border-radius: 7px; flex: none; display: block; }
+.brand .mark svg { width: 16px; height: 16px; stroke: var(--on-ink); fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.brand small { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: var(--text-2); background: var(--fill); padding: 2px 7px; border-radius: 999px; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.nav-links a { text-decoration: none; color: var(--text-2); }
+.nav-links a:hover { color: var(--text); }
+.nav .btn { padding: 8px 18px; font-size: 14px; min-height: 40px; }
+@media (max-width: 760px) {
+  .nav .wrap { gap: 12px; }
+  .nav-links .opt { display: none; }
+  .nav .btn { min-height: 44px; }
+}
+
+/* ---------- language switch ---------- */
+html[lang="en"] { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.lang { display: inline-flex; align-items: center; background: var(--fill); border-radius: 999px; padding: 3px; font-size: 13px; line-height: 1; flex: none; }
+.nav-links .lang a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px; border-radius: 999px; color: var(--text-2); font-weight: 550; white-space: nowrap; }
+.nav-links .lang a:hover { color: var(--text); }
+.nav-links .lang a[aria-current="true"] { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.nav-links { align-items: center; }
+.nav .btn { white-space: nowrap; }
+.en-only { display: none; }
+html[lang="en"] .en-only { display: revert; }
+.sub .note { font-size: 14px; color: var(--text-3); margin-top: 6px; }
+html[lang="en"] .sub .note { display: block; }
+.manual-note { background: var(--agent-light); border-radius: 20px; padding: 18px 22px; margin-bottom: 16px; }
+html[lang="en"] .manual-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.manual-note p { margin: 0; flex: 1 1 100%; color: var(--text-2); font-size: 15px; }
+.manual-note p b { color: var(--text); }
+.manual-note .btn { min-height: 40px; padding: 8px 18px; font-size: 14px; }
+html[lang="en"] .bars div { grid-template-columns: 5.4em 1fr 3.6em; }
+html[lang="en"] .presets span { white-space: normal; line-height: 1.3; display: grid; place-items: center; }
+html[lang="en"] .ui-tg span { white-space: nowrap; }
+.prog-cap { gap: 12px; }
+.prog-cap span:last-child { white-space: nowrap; }
+@media (max-width: 760px) { .nav-links { gap: 0; } }
+@media (max-width: 430px) {
+  .nav .wrap { gap: 10px; }
+  .nav .btn { padding: 8px 15px; }
+  .nav-links .lang a { padding: 0 9px; }
+  html[lang="en"] .brand small { display: none; }
+}
+@media (max-width: 360px) {
+  .brand small { display: none; }
+  .nav .wrap { gap: 8px; }
+  .nav .btn { padding: 8px 12px; }
+  .nav-links .lang a { padding: 0 7px; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 13px 24px; border-radius: 999px;
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none;
+  background: var(--ink); color: var(--on-ink); border: 0; cursor: pointer;
+  transition: transform .15s ease, background .15s ease, opacity .15s ease;
+}
+.btn:hover { transform: translateY(-1px); opacity: .92; }
+.btn.ghost { background: var(--surface); color: var(--text); }
+.btn.ghost:hover { background: var(--fill-faint); opacity: 1; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.gh svg { fill: currentColor; stroke: none; }
+
+/* ---------- hero ---------- */
+.hero { padding: 56px 0 88px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2);
+  background: var(--surface); padding: 6px 14px 6px 8px; border-radius: 999px; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; margin-left: 4px;
+  background: conic-gradient(var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g6), var(--g1)); }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.12; letter-spacing: -.02em; margin: 22px 0 18px; font-weight: 700; }
+.shine {
+  background: linear-gradient(100deg, var(--g1), var(--g2) 30%, var(--g3) 55%, var(--g4) 80%, var(--g5));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { font-size: 19px; color: var(--text-2); max-width: 30em; margin: 0 0 32px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta-note { margin: 16px 0 0; font-size: 14px; color: var(--text-3); }
+/* round8：资源下载页入口（手机上导航链接隐藏，首屏也放一个） */
+.cta-note a.res-link { color: var(--agent); font-weight: 550; text-decoration: none; }
+.cta-note a.res-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* 下载通道切换：默认正式版，可手动切到测试版 */
+.chan { display: inline-flex; margin-top: 16px; padding: 3px; border-radius: 999px; background: var(--surface); gap: 2px; }
+.chan button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; padding: 6px 16px; min-height: 34px; background: none; color: var(--text-2); cursor: pointer; transition: background .15s, color .15s; }
+.chan button[aria-checked="true"] { background: var(--ink); color: var(--on-ink); }
+.chan button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.chan-tip { margin-top: 10px; max-width: 34em; }
+.chan-tip.is-beta { color: color-mix(in srgb, #D97706 80%, var(--text)); }
+
+.stage { position: relative; display: flex; justify-content: flex-end; padding-right: 48px; }
+
+/* ---------- phone mock (white) ---------- */
+.phone {
+  position: relative; width: 300px; aspect-ratio: 9 / 19.5; flex: none;
+  background: var(--bg); border-radius: 44px;
+  box-shadow: 0 0 0 9px var(--surface), 0 0 0 10px var(--divider), 0 40px 80px -24px rgba(22,24,29,.32);
+}
+.phone .app { position: absolute; inset: 0; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); padding: 0 12px 14px; }
+.phone .island { width: 84px; height: 22px; border-radius: 999px; background: #16181D; margin: 10px auto 0; flex: none; }
+.ui-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 10px; }
+.ui-top b { font-size: 17px; font-weight: 700; }
+.seg { display: inline-flex; background: var(--fill); border-radius: 999px; padding: 3px; font-size: 11px; }
+.seg span { padding: 3px 10px; border-radius: 999px; color: var(--text-2); }
+.seg .on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.ui-card { background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-bottom: 8px; font-size: 12px; line-height: 1.45; }
+.ui-run { display: flex; align-items: center; gap: 10px; }
+.ui-run .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex: none; animation: breathe 2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
+.ui-run div { flex: 1; min-width: 0; }
+.ui-run p { margin: 0; }
+.ui-run p:first-child { font-weight: 650; font-size: 13px; }
+.ui-run p + p { color: var(--text-3); font-size: 11px; }
+.ui-run em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--success); background: var(--success-light); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.ui-voice { display: flex; align-items: center; gap: 12px; }
+.ui-voice .av { width: 42px; height: 42px; border-radius: 14px; background: var(--fill); display: grid; place-items: center; flex: none; }
+.ui-voice .av svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.ui-voice div { flex: 1; }
+.ui-voice p { margin: 0; }
+.ui-voice .lbl { font-size: 10.5px; color: var(--text-3); }
+.ui-voice .nm { font-size: 16px; font-weight: 700; }
+.ui-voice .tag { font-size: 10px; color: var(--text-2); background: var(--fill); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.ui-wave { display: flex; align-items: center; gap: 3px; height: 30px; margin-top: 10px; }
+.ui-wave i { flex: 1; border-radius: 2px; background: var(--text); opacity: .18; height: 30%; animation: wv 1.3s ease-in-out infinite; }
+.ui-wave i:nth-child(3n) { animation-delay: -.4s; } .ui-wave i:nth-child(3n+1) { animation-delay: -.8s; } .ui-wave i:nth-child(4n) { animation-delay: -1.1s; }
+@keyframes wv { 0%,100% { height: 25%; opacity: .18; } 50% { height: 95%; opacity: .55; } }
+.ui-perf { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.ui-perf div { background: var(--surface); border-radius: 14px; padding: 8px 8px 7px; }
+.ui-perf b { display: block; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.ui-perf span { display: block; font-size: 10px; color: var(--text-3); white-space: nowrap; }
+.ui-slider .row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-2); }
+.ui-slider .row b { color: var(--text); font-family: var(--mono); }
+.ui-slider .track { position: relative; height: 4px; border-radius: 4px; background: var(--fill); margin: 10px 2px 4px; }
+.ui-slider .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 62%; border-radius: 4px; background: var(--text); }
+.ui-slider .track::after { content: ""; position: absolute; left: 62%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.ui-tg { display: flex; align-items: center; gap: 8px; }
+.ui-tg span { font-size: 11.5px; color: var(--text-2); }
+.ui-tg span + i { margin-right: auto; }
+.ui-tg i { width: 30px; height: 18px; border-radius: 999px; background: var(--fill); position: relative; flex: none; }
+.ui-tg i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.ui-tg i.on { background: var(--success); }
+.ui-tg i.on::after { left: 14px; }
+.ui-hint { margin: auto 0 10px; text-align: center; font-size: 10.5px; color: var(--text-3); }
+.ui-stop { text-align: center; background: var(--ink); color: var(--on-ink); border-radius: 999px; padding: 11px 0; font-size: 13.5px; font-weight: 650; }
+
+/* floating cards beside the phone */
+.float { position: absolute; z-index: 10; background: var(--surface); border-radius: 20px; padding: 14px 16px;
+  box-shadow: var(--shadow-float); font-size: 13px; line-height: 1.5; max-width: 240px; }
+.float.ask { left: 0; top: -8%; max-width: 236px; }
+.float.need { right: 0; bottom: 19%; width: 222px; }
+.bubble-me { background: var(--ink); color: var(--on-ink); border-radius: 16px 16px 4px 16px; padding: 9px 13px; }
+.who { font-size: 11px; color: var(--text-3); margin-bottom: 6px; }
+.need-q { font-weight: 600; margin: 2px 0; }
+.need-c { color: var(--success); font-size: 12px; }
+.need-a { display: flex; gap: 8px; margin-top: 10px; }
+.need-a span { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; background: var(--fill); font-weight: 600; font-size: 12px; }
+.need-a span:last-child { background: var(--ink); color: var(--on-ink); }
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .stage { margin-top: 24px; justify-content: center; padding-right: 0; }
+  .float.ask { top: 4%; }
+}
+@media (max-width: 520px) {
+  .hero { padding-top: 36px; }
+  .float { display: none; }
+  .phone { width: 280px; }
+}
+
+/* ---------- sections ---------- */
+section { padding: 88px 0; }
+.kicker { font-size: 14px; font-weight: 650; letter-spacing: .06em; color: var(--agent); margin: 0 0 10px; }
+h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 16px; font-weight: 700; }
+.sub { color: var(--text-2); font-size: 18px; max-width: 36em; margin: 0 0 44px; }
+.center { text-align: center; }
+.center .sub { margin-left: auto; margin-right: auto; }
+.pt0 { padding-top: 0; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.step { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; background: var(--fill); font-weight: 700; margin-bottom: 18px; }
+.step h3 { margin: 0 0 6px; font-size: 20px; }
+.step p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+/* features grid */
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 30px; grid-column: span 2; position: relative; overflow: hidden; min-width: 0; }
+.card.wide { grid-column: span 3; }
+.card h3 { margin: 0 0 8px; font-size: 21px; }
+.card p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+.card .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--fill-faint);
+  display: grid; place-items: center; margin-bottom: 20px; }
+.card .ico svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 960px) { .card, .card.wide { grid-column: span 3; } }
+@media (max-width: 640px) { .card, .card.wide { grid-column: span 6; } .card { padding: 26px; } }
+
+.demo { margin-top: 22px; background: var(--fill-faint); border-radius: 20px; padding: 18px; font-size: 13.5px; }
+.chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chain span { background: var(--surface); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.chain span.hl { background: var(--ink); color: var(--on-ink); }
+.chain i { font-style: normal; color: var(--text-3); }
+.chain-note { margin-top: 12px; color: var(--text-3); font-size: 12.5px; }
+
+.lat { display: flex; align-items: baseline; gap: 10px; }
+.lat b { font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.lat span { color: var(--text-2); font-size: 14px; }
+.bars { margin-top: 16px; display: grid; gap: 8px; }
+.bars div { display: grid; grid-template-columns: 4.5em 1fr 3.6em; align-items: center; gap: 10px; color: var(--text-2); font-size: 12.5px; }
+.bars u { display: block; height: 6px; border-radius: 6px; background: var(--fill); position: relative; text-decoration: none; overflow: hidden; }
+.bars u::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 6px; background: var(--text); }
+.bars em { font-style: normal; font-family: var(--mono); color: var(--text); text-align: right; }
+.fineprint { margin-top: 12px; font-size: 12.5px; color: var(--text-3); }
+
+.files { display: flex; flex-wrap: wrap; gap: 8px; }
+.files span { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 12px; padding: 8px 12px; font-family: var(--mono); font-size: 12.5px; }
+.files span::before { content: ""; width: 14px; height: 17px; border-radius: 3px; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--text-3); flex: none; }
+.prog { margin-top: 14px; height: 6px; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 68%; border-radius: 6px; background: var(--success); }
+.prog-cap { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12.5px; color: var(--text-3); }
+
+.apps { display: grid; gap: 8px; }
+.apps div { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 14px; padding: 9px 12px; }
+.apps i { width: 28px; height: 28px; border-radius: 9px; background: var(--fill); flex: none; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 12px; color: var(--text-2); }
+.apps p { margin: 0; flex: 1; color: var(--text); font-size: 13.5px; }
+.apps em { font-style: normal; font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: var(--fill); color: var(--text-3); white-space: nowrap; }
+.apps .on em { background: var(--success-light); color: var(--success); font-weight: 600; }
+
+.presets { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.presets span { background: var(--fill-faint); border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
+.presets span.on { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+
+/* screenshots */
+.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; padding: 4px 24px 18px; margin: 0 -24px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.shots:focus-visible { outline: 2px solid var(--agent); outline-offset: 2px; }
+.shot { flex: none; width: 248px; background: var(--surface); border-radius: var(--radius); padding: 10px; scroll-snap-align: start; }
+.shot img { width: 100%; height: auto; border-radius: 20px; background: var(--fill); }
+@media (max-width: 520px) { .shot { width: 70vw; } }
+
+/* privacy */
+.privacy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.privacy div { background: var(--surface); border-radius: var(--radius); padding: 26px 28px; }
+.privacy h3 { margin: 0 0 6px; font-size: 18px; }
+.privacy p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+@media (max-width: 760px) { .privacy { grid-template-columns: 1fr; } }
+
+/* manual */
+.manual { background: var(--surface); border-radius: var(--radius); padding: 36px clamp(20px, 4vw, 48px); }
+.x-status { color: var(--text-2); margin: 0; }
+.x-status a, .x-md a, .faq a, .x-toc a { color: var(--agent); text-decoration: none; }
+.x-status a:hover, .x-md a:hover, .faq a:hover, .x-toc a:hover { text-decoration: underline; }
+.x-toc { background: var(--fill-faint); border-radius: 20px; padding: 18px 22px; margin-bottom: 28px; }
+.x-toc > p { font-size: 13px; font-weight: 650; letter-spacing: .06em; color: var(--text-3); margin: 0 0 8px; }
+.x-toc ol { margin: 0; padding-left: 22px; font-size: 15px; columns: 2 240px; column-gap: 28px; }
+.x-toc li { padding: 3px 0; break-inside: avoid; }
+.x-md { font-size: 16px; color: var(--text); max-width: 72ch; overflow-wrap: anywhere; }
+.x-md > :first-child, .x-md-rest > :first-child { margin-top: 0; }
+.x-md h1 { font-size: 28px; line-height: 1.25; margin: 24px 0 12px; }
+.x-md h2 { font-size: 24px; line-height: 1.3; margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--divider); }
+.x-md h3 { font-size: 18px; margin: 26px 0 8px; }
+.x-md h4 { font-size: 15px; color: var(--text-2); margin: 20px 0 8px; }
+.x-md p, .x-md li { color: var(--text-2); }
+.x-md strong { color: var(--text); }
+.x-md ul, .x-md ol { padding-left: 1.3em; }
+.x-md li { margin: 4px 0; }
+.x-md hr { border: 0; border-top: 1px solid var(--divider); margin: 28px 0; }
+.x-md blockquote { margin: 16px 0; padding: 12px 18px; background: var(--fill-faint); border-radius: 16px; }
+.x-md blockquote p { margin: 4px 0; }
+.x-md pre { background: var(--fill-faint); border-radius: 16px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; }
+.x-md pre code { background: none; padding: 0; }
+.x-md-table { overflow-x: auto; margin: 14px 0; border-radius: 16px; background: var(--fill-faint); }
+.x-md table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 480px; }
+.x-md th, .x-md td { text-align: left; padding: 11px 14px; vertical-align: top; color: var(--text-2); }
+.x-md th { color: var(--text); font-weight: 600; background: var(--fill); }
+.x-md tr + tr td { border-top: 1px solid var(--divider); }
+.x-manual__more { margin-top: 28px; display: flex; justify-content: center; }
+.x-manual__more .btn { background: var(--fill); color: var(--text); }
+
+/* qq link */
+a.qq { color: var(--agent); text-decoration: none; }
+a.qq:hover { text-decoration: underline; }
+/* changelog */
+.rel { display: grid; gap: 10px; }
+.rel details { background: var(--surface); border-radius: 20px; padding: 0 26px; }
+.rel summary { cursor: pointer; list-style: none; padding: 18px 0; min-height: 44px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rel summary::-webkit-details-marker { display: none; }
+.rel summary b { font-size: 18px; }
+.rel summary span { color: var(--text-3); font-size: 14px; }
+.rel summary i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--agent); background: var(--agent-light); border-radius: 999px; padding: 2px 10px; }
+.rel summary::after { content: "+"; margin-left: auto; font-size: 22px; line-height: 1; color: var(--text-3); transition: transform .2s; }
+.rel details[open] summary::after { transform: rotate(45deg); }
+.rel .x-md { padding-bottom: 20px; font-size: 15.5px; }
+.rel .x-md h3 { font-size: 16px; margin: 16px 0 6px; }
+.rel-more { margin-top: 18px; text-align: center; }
+.rel-more a { color: var(--agent); text-decoration: none; }
+.rel-more a:hover { text-decoration: underline; }
+/* 打开页面时赞助者与贡献者弹幕全屏飘过一遍 */
+.dm-fly { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.dm-fly .dm-chip { position: absolute; left: 100%; width: max-content; opacity: .92; -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6); animation: dm-fly var(--dur, 9s) linear var(--delay, 0s) both; }
+@keyframes dm-fly { from { transform: translateX(0); } to { transform: translateX(calc(-100vw - 100% - 40px)); } }
+@media (prefers-reduced-motion: reduce) { .dm-fly { display: none; } }
+.dm-ct { margin-top: 22px; }
+.dm-ct .dm-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+/* sponsor danmaku */
+.dm { display: grid; gap: 10px; padding: 4px 0; }
+.dm-lane { position: relative; height: 64px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.dm-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 12px; width: max-content; animation: dm-run var(--dur, 30s) linear infinite; will-change: transform; }
+.dm-lane:hover .dm-track, .dm-lane.is-held .dm-track { animation-play-state: paused; }
+.dm-lane.is-fast .dm-track { animation-duration: calc(var(--dur, 30s) / 5); }
+@keyframes dm-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.dm-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; width: max-content; flex: none; padding: 3px 14px 3px 3px; border-radius: 22px; white-space: nowrap; font-size: 13.5px;
+  /* 液态玻璃：半透明档位色 + 顶部高光 + 细亮边；折射由 vendor/liquid-glass.js 在 Chromium 上补上 */
+  background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.08) 55%, rgba(255,255,255,.16)), color-mix(in srgb, var(--tc) 18%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.28), 0 4px 14px rgba(0,0,0,.08);
+  border: 1.5px solid transparent; cursor: default; transition: transform .2s, border-color .2s; }
+.dm-chip:hover { transform: scale(1.03); border-color: var(--tc); }
+/* 赞助者：圆角方形 + 品牌渐变描边，金额按档位着色；贡献者：中性色玻璃胶囊 + 「贡献者」标签 */
+.dm-chip.is-ct { --tc: #64748B; }
+.dm-chip.sq { border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.2)) padding-box, linear-gradient(color-mix(in srgb, var(--surface) 82%, transparent), color-mix(in srgb, var(--surface) 82%, transparent)) padding-box,
+    conic-gradient(from 200deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g6), var(--g1)) border-box;
+  border: 1.5px solid transparent; }
+.dm-chip.sq:hover { border-color: transparent; }
+@media (prefers-color-scheme: dark) {
+  .dm-chip.sq { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)) padding-box, linear-gradient(color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--surface) 88%, transparent)) padding-box,
+    conic-gradient(from 200deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g6), var(--g1)) border-box; }
+}
+.dm-chip.sq .av { border-radius: 9px; }
+.dm-chip .ct-tag { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 6px; border-radius: 6px; background: var(--ink); color: var(--on-ink); }
+@media (prefers-color-scheme: dark) {
+  .dm-chip { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 55%, rgba(255,255,255,.07)), color-mix(in srgb, var(--tc) 22%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.1), 0 4px 14px rgba(0,0,0,.3); }
+}
+/* 赞赏墙每条轨道自带一层柔和彩色背景，玻璃才有东西可折射（轨道有 mask，子元素的 backdrop 只看得到轨道内部） */
+.dm-lane::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .28; border-radius: 18px;
+  background: radial-gradient(40% 120% at 15% 50%, var(--g1), transparent 70%), radial-gradient(35% 120% at 50% 50%, var(--g3), transparent 70%), radial-gradient(40% 120% at 85% 50%, var(--g5), transparent 70%); }
+.dm-lane:nth-child(2)::before { background: radial-gradient(40% 120% at 20% 50%, var(--g2), transparent 70%), radial-gradient(35% 120% at 60% 50%, var(--g4), transparent 70%), radial-gradient(40% 120% at 90% 50%, var(--g6), transparent 70%); }
+.dm-lane:nth-child(3)::before { background: radial-gradient(40% 120% at 10% 50%, var(--g4), transparent 70%), radial-gradient(35% 120% at 45% 50%, var(--g6), transparent 70%), radial-gradient(40% 120% at 80% 50%, var(--g2), transparent 70%); }
+.dm-track { z-index: 1; }
+.dm-lane .dm-chip small { color: var(--text-2); }
+@media (prefers-color-scheme: dark) { .dm-lane::before { opacity: .4; } }
+.dm-chip .av { width: 28px; height: 28px; border-radius: 50%; background: var(--fill); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; overflow: hidden; flex: none; }
+.dm-chip .av img { width: 100%; height: 100%; object-fit: cover; }
+.dm-chip b { font-weight: 600; color: var(--text); }
+.dm-chip em { font-style: normal; color: color-mix(in srgb, var(--tc) 80%, var(--text)); font-size: 12.5px; }
+.dm-chip small { color: var(--text-3); font-size: 12px; }
+/* 双行：第一行名字、金额、日期；第二行留言（有留言才显示），过长省略 */
+.dm-chip .tx { display: flex; flex-direction: column; justify-content: center; gap: 1px; line-height: 1.25; min-width: 0; }
+.dm-chip .l1 { display: flex; align-items: baseline; gap: 6px; }
+/* 留言最多两行，超出才省略 */
+.dm-chip .l2 { max-width: 15em; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: var(--text-2); font-size: 12px; }
+.dm-chip { padding-top: 4px; padding-bottom: 4px; }
+.dm-sum { color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+.dm-all { margin-top: 14px; }
+.dm-all summary { cursor: pointer; color: var(--text-2); font-size: 14px; }
+.dm-all .x-sponsors { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .dm-lane { height: auto; -webkit-mask-image: none; mask-image: none; }
+  .dm-track { position: static; animation: none; flex-wrap: wrap; width: auto; }
+  .dm-track [aria-hidden="true"] { display: none; }
+}
+/* 非中文浏览器的英文版提示 */
+.lang-hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 6px;
+  background: var(--text, #111); color: var(--bg, #fff); border-radius: 999px; padding: 8px 8px 8px 18px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.18); max-width: calc(100% - 32px); }
+.lang-hint a { color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.lang-hint button { border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; opacity: .7; }
+/* sponsors */
+.spon { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.spon > div { background: var(--surface); border-radius: var(--radius); padding: 30px; }
+.spon h3 { margin: 0 0 8px; font-size: 21px; }
+.spon p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+.x-sponsors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.x-sponsors li { display: inline-flex; align-items: center; gap: 10px; background: var(--fill-faint); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 550; }
+.x-sponsors li b { font-weight: 600; color: var(--text-3); font-size: 13px; }
+.x-sponsors li.is-expired { opacity: .5; }
+.x-sponsors li.empty { background: none; padding: 0; font-weight: 400; color: var(--text-2); display: block; }
+.x-sponsors li.empty a { display: inline-flex; margin-top: 14px; }
+.x-plans { list-style: none; margin: 16px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.x-plans li { background: var(--fill); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 550; }
+@media (max-width: 760px) { .spon { grid-template-columns: 1fr; } }
+
+/* faq */
+.faq { max-width: 820px; margin: 36px auto 0; }
+.faq details { background: var(--surface); border-radius: 20px; padding: 0 26px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; min-height: 44px; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; font-size: 22px; line-height: 1; color: var(--text-3); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 20px; color: var(--text-2); font-size: 15.5px; }
+
+/* closing */
+.closing { text-align: center; padding: 40px 0 100px; }
+.closing .box { position: relative; background: var(--surface); border-radius: 36px; padding: 72px 24px; overflow: hidden; }
+.closing .box::before { content: ""; position: absolute; left: 50%; top: 0; width: 220px; height: 3px; margin-left: -110px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5)); }
+.closing .btn.ghost { background: var(--fill); }
+.closing .cta { justify-content: center; }
+
+/* footer */
+footer { padding: 36px 0 56px; color: var(--text-3); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+footer a { text-decoration: none; color: var(--text-2); }
+footer a:hover { color: var(--text); }
+footer .sp { flex: 1; }
+footer .legal { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; line-height: 1.6; }
+footer .brand { font-size: 15px; color: var(--text); }
+footer .brand .mark { width: 22px; height: 22px; border-radius: 6px; }
+footer .brand .mark svg { width: 13px; height: 13px; }
+
+@media (max-width: 520px) {
+  section { padding: 64px 0; }
+  .wrap { padding: 0 20px; }
+  .shots { padding: 4px 20px 18px; margin: 0 -20px; scroll-padding-inline: 20px; }
+  .lead { font-size: 17.5px; }
+  .cta .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ 电脑版（Windows）：按访问平台切换首屏下载 ============ */
+.only-win { display: none !important; }
+html[data-platform="win"] .only-win { display: revert !important; }
+html[data-platform="win"] .btn.only-win { display: inline-flex !important; }
+html[data-platform="win"] .win-lead.only-win { display: flex !important; }
+html[data-platform="win"] .not-win { display: none !important; }
+.desk-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; margin-top: 24px; }
+@media (max-width: 860px) { .desk-grid { grid-template-columns: 1fr; } }
+.desk-card { background: var(--surface); border-radius: var(--radius); padding: 28px clamp(20px, 3vw, 32px); min-width: 0; }
+.desk-card h3 { font-size: 17px; margin: 0 0 8px; }
+.desk-card h3 + ul, .desk-card h3 + p { margin-top: 0; }
+.desk-card ul { padding-left: 1.2em; margin: 0 0 18px; color: var(--text-2); font-size: 15px; }
+.desk-card li { margin: 4px 0; }
+.desk-card p { color: var(--text-2); font-size: 15px; margin: 0 0 14px; }
+.desk-card a:not(.btn) { color: var(--agent); text-decoration: none; }
+.desk-card a:not(.btn):hover { text-decoration: underline; }
+.desk-ver { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.desk-ver b { font-size: 26px; letter-spacing: -.01em; }
+.desk-ver i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--agent); background: var(--agent-light); border-radius: 999px; padding: 2px 10px; }
+.desk-ver span { color: var(--text-3); font-size: 14px; }
+.desk-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.desk-btns .btn small { font-weight: 500; opacity: .75; margin-left: 4px; }
+.desk-card .btn.ghost { background: var(--fill); }
+.desk-card .btn.ghost:hover { background: var(--fill-faint); }
+.desk-sha { margin-top: 18px; background: var(--fill-faint); border-radius: 16px; padding: 0 16px; }
+.desk-sha summary { cursor: pointer; padding: 12px 0; font-size: 14px; color: var(--text-2); }
+#desk-sha code { display: block; font-family: var(--mono); font-size: 12.5px; word-break: break-all; color: var(--text-2); margin: 2px 0 10px; }
+#desk-sha code b { color: var(--text); font-weight: 600; }
+.desk-sha p code { font-family: var(--mono); font-size: 12.5px; background: var(--fill); border-radius: 6px; padding: 1px 6px; }
+.desk-sha p { font-size: 13px; margin: 0 0 12px; }
+.desk-teaser { margin: 16px 0 0; color: var(--text-3); font-size: 14px; }
+.hero .win-lead { display: flex; gap: 10px; align-items: flex-start; background: var(--agent-light); color: var(--text); border-radius: 18px; padding: 12px 16px; margin: 18px 0 20px; font-size: 15px; }
+.hero .win-lead svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: var(--agent); }
+</style>
+<script>
+/* 访问平台：Windows 桌面 → data-platform="win"（首屏改为电脑版下载与说明）；手机 → phone；其它桌面（macOS / Linux）→ desk。
+   UA 判断为主，Client Hints（navigator.userAgentData）可用时优先；?platform=win|phone|desk 可手动切换并记住（页面上也有切换链接） */
+(function () {
+  var p = null;
+  try {
+    var q = (location.search.match(/[?&]platform=(win|phone|desk)\b/) || [])[1];
+    if (q) { p = q; localStorage.setItem("micmask-platform", q); } else p = localStorage.getItem("micmask-platform");
+  } catch (e) {}
+  if (!p) {
+    var ua = navigator.userAgent || "", d = navigator.userAgentData, plat = (d && d.platform) || navigator.platform || "";
+    var mobile = (d && d.mobile) || /Android|iPhone|iPad|iPod|Mobile|Windows Phone|HarmonyOS/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    p = mobile ? "phone" : (/Windows NT/i.test(ua) || /^Win/i.test(plat)) ? "win" : "desk";
+  }
+  document.documentElement.setAttribute("data-platform", p);
+  window.__MM_PLATFORM = p;
+})();
+</script>
+<script>
+(function () {
+  // 语言只由地址决定：/ 是中文，/en 是英文（en.html 由 tools/site_en.py 在部署时生成）。
+  // 不按 navigator.language 自动切换：必应等渲染爬虫是 en-US，会把首页收录成英文。
+  var en = /^\/en(\.html)?\/?$/.test(location.pathname), h = location.hash;
+  var q = (location.search.match(/[?&]lang=(en|zh)/i) || [])[1], l = q && q.toLowerCase();
+  var saved = null; try { saved = localStorage.getItem("micmask-lang"); } catch (e) {}
+  // 旧链接 ?lang=xx 迁到对应地址；首页上手动选过英文的访客也带去 /en
+  if (l === "en" && !en || !l && !en && saved === "en") { location.replace("/en" + h); }
+  else if (l === "zh" && en) { location.replace("/" + h); }
+  else if (l) { try { history.replaceState(null, "", location.pathname + h); } catch (e) {} }
+  window.__MM_LANG = en ? "en" : "zh";
+  window.__MM_LANG_HINT = !en && !saved && !/^zh/i.test(navigator.language || "");
+  if (en) document.documentElement.lang = "en";
+})();
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MicMask 首页" data-i18n-attr="aria-label:nav.home"><img class="mark" src="icon.png" alt="" width="26" height="26">MicMask <small>2.0</small></a>
+    <nav class="nav-links" aria-label="页面导航" data-i18n-attr="aria-label:nav.aria">
+      <a class="opt" href="#how" data-i18n="nav.how">怎么用</a>
+      <a class="opt" href="#features" data-i18n="nav.features">能力</a>
+      <a class="opt" href="#privacy" data-i18n="nav.privacy">隐私</a>
+      <a class="opt" href="/module/" data-i18n="nav.module">模块</a>
+      <a class="opt" href="/resources/" data-i18n="nav.resources">资源下载</a>
+      <a class="opt" href="/manual/" data-i18n="nav.manual">手册</a>
+      <a class="opt" href="#desktop" data-i18n="nav.desktop">电脑版</a>
+      <a class="opt" href="#faq" data-i18n="nav.faq">常见问题</a>
+      <span class="lang" role="group" aria-label="语言 / Language"><a href="/en" lang="en" hreflang="en" data-lang="en">EN</a><a href="/" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></span>
+    </nav>
+    <a class="btn not-win" href="https://github.com/Taocrypt/MicMask/releases/latest" target="_blank" rel="noopener" data-dl data-i18n="nav.download">下载</a>
+    <a class="btn only-win" href="#desktop" data-i18n="nav.dlWin">下载电脑版</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">开源免费 · <span class="mm-ver">2.1.3</span> <span class="mm-chan">正式版</span></span></span>
+      <h1 data-i18n="hero.h1">把你的声音，<br><span class="shine">实时换一副</span></h1>
+      <p class="lead" data-i18n="hero.lead">安卓端原生的实时 AI 变声。MicMask 借助 Shizuku 把变声直接送进系统麦克风，RVC 模型在手机本地推理；QQ、微信、游戏照常打开，对方听到的就是新声音。</p>
+      <p class="win-lead only-win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg><span data-i18n="win.lead">你在用 Windows 电脑：MicMask 电脑版和手机互传声音——手机当电脑麦克风，或把电脑上的变声发到手机。下面直接下载电脑版。</span></p>
+      <div class="cta">
+        <a class="btn only-win" href="#desktop" data-desk-jump>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          <span data-i18n="cta.win">下载电脑版（Windows）</span>
+        </a>
+        <a class="btn not-win" href="https://github.com/Taocrypt/MicMask/releases/latest" target="_blank" rel="noopener" data-dl>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          <span data-i18n="cta.apk">下载 APK</span>
+        </a>
+        <a class="btn ghost only-win" href="https://github.com/Taocrypt/MicMask/releases/latest" target="_blank" rel="noopener" data-dl>
+          <span data-i18n="cta.apkPhone">手机版 APK</span>
+        </a>
+        <a class="btn ghost gh" href="https://github.com/Taocrypt/MicMask" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <div class="chan not-win" role="radiogroup" aria-label="下载版本" data-i18n-attr="aria-label:chan.aria">
+        <button type="button" role="radio" aria-checked="true" data-chan="stable" data-i18n="chan.stable">正式版</button><button type="button" role="radio" aria-checked="false" data-chan="beta" data-i18n="chan.beta">测试版</button>
+      </div>
+      <p class="cta-note chan-tip not-win" data-chan-tip="stable" data-i18n="chan.tipStable">推荐大多数人使用，经过完整测试。</p>
+      <p class="cta-note chan-tip is-beta not-win" data-chan-tip="beta" hidden data-i18n="chan.tipBeta">测试版有最新功能，但可能不稳定，没有在所有机型上测过。装上后 App 会默认接收测试版更新，可在设置里切回正式版。遇到问题请导出日志反馈。</p>
+      <p class="cta-note dl-status" aria-live="polite" hidden></p>
+      <p class="cta-note not-win" data-i18n="hero.note">64 位 Android 8.0+ · 无需 ROOT · 不用虚拟机</p>
+      <p class="cta-note"><a class="res-link" href="/resources/" data-i18n="hero.res">模型、音效包、Shizuku 网盘下载：资源下载页 →</a></p>
+      <p class="cta-note only-win"><span data-i18n="hero.noteWin">电脑版：Windows 10 / 11 64 位 · 配合手机 MicMask 使用 · 测试版</span> · <a class="link" href="?platform=phone" data-plat="phone" data-i18n="plat.toPhone">看手机版</a></p>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="phone">
+        <div class="app">
+          <div class="island"></div>
+          <div class="ui-top"><b data-i18n="ph.title">AI 变声</b><span class="seg"><span class="on">AI</span><span data-i18n="ph.basic">普通</span><span data-i18n="ph.card">声卡</span></span></div>
+          <div class="ui-card ui-run"><span class="dot"></span><div><p data-i18n="ph.running">运行中 · QQ 语音</p><p data-i18n="ph.scope">生效范围：自动识别</p></div><em data-i18n="ph.injected">已注入</em></div>
+          <div class="ui-card">
+            <div class="ui-voice">
+              <span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c1.2-3.3 4-5 7-5s5.8 1.7 7 5"/></svg></span>
+              <div><p class="lbl" data-i18n="ph.cur">当前音色</p><p class="nm" data-i18n="ph.voice">正太音</p></div>
+              <span class="tag">RVC · .index</span>
+            </div>
+            <div class="ui-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="ui-perf">
+            <div><b>~300ms</b><span data-i18n="ph.e2e">端到端</span></div>
+            <div><b>128ms</b><span data-i18n="ph.syn">合成</span></div>
+            <div><b>3ms</b><span data-i18n="ph.ret">检索</span></div>
+          </div>
+          <div class="ui-card ui-slider">
+            <div class="row"><span data-i18n="ph.pitch">音高</span><b>+6</b></div>
+            <div class="track"></div>
+          </div>
+          <div class="ui-card ui-tg"><span data-i18n="ph.monitor">耳返</span><i></i><span data-i18n="ph.nr">降噪</span><i class="on"></i></div>
+          <p class="ui-hint" data-i18n="ph.hint">悬浮窗已开启 · 可在游戏内切换</p>
+          <div class="ui-stop" data-i18n="ph.stop">停止变声</div>
+        </div>
+      </div>
+
+      <div class="float ask">
+        <div class="who" data-i18n="fl.who">QQ 语音 · 通话中</div>
+        <div class="bubble-me" data-i18n="fl.bubble">对方听到的是「正太音」</div>
+      </div>
+      <div class="float need">
+        <div class="who" data-i18n="fl.who2">MicMask · 生效范围</div>
+        <div class="need-q" data-i18n="fl.q">QQ 正在使用麦克风</div>
+        <div class="need-c" data-i18n="fl.c">已自动接管，变声生效中</div>
+        <div class="need-a"><span data-i18n="fl.pause">暂停</span><span data-i18n="fl.resume">继续</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ desktop（Windows 电脑版；Windows 访客紧跟首屏，其它访客由脚本挪到常见问题前） ============ -->
+<section id="desktop" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="dk.k">电脑版</p>
+    <h2 data-i18n="dk.h">MicMask 电脑版（Windows）</h2>
+    <p class="sub" data-i18n="dk.sub">和手机上的 MicMask 互传声音：手机当电脑麦克风（配合 VB-CABLE），或把电脑的声音——麦克风、RVC / w-okada 变声后的输出——发到手机，再注入 QQ / 微信 / 游戏。同一 Wi-Fi、USB、热点、异地组网都能连，全程加密。</p>
+    <div class="desk-grid">
+      <div class="desk-card" id="desk-dl" aria-live="polite">
+        <div class="desk-ver"><b id="desk-ver" data-i18n="dk.loading">正在读取最新版本…</b><i id="desk-pre" hidden data-i18n="dk.pre">测试版</i><span id="desk-date"></span></div>
+        <div class="desk-btns">
+          <a class="btn" id="desk-msi" href="https://github.com/Taocrypt/MicMask/releases?q=MicMaskWin&amp;expanded=true" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+            <span data-i18n="dk.msi">下载 MSI（推荐）</span><small id="desk-msi-size"></small>
+          </a>
+          <a class="btn ghost" id="desk-exe" href="https://github.com/Taocrypt/MicMask/releases?q=MicMaskWin&amp;expanded=true" target="_blank" rel="noopener"><span data-i18n="dk.exe">EXE 安装包</span><small id="desk-exe-size"></small></a>
+        </div>
+        <p class="cta-note" id="desk-st" hidden></p>
+        <details class="desk-sha" id="desk-sha-box" hidden>
+          <summary data-i18n="dk.sha">SHA-256 校验值</summary>
+          <div id="desk-sha"></div>
+          <p data-i18n="dk.shaHow">核对方法：PowerShell 里运行 <code>Get-FileHash 文件名 -Algorithm SHA256</code>，和这里的值一致即文件完整。</p>
+        </details>
+        <p class="desk-teaser" data-i18n="dk.all"><a href="https://github.com/Taocrypt/MicMask/releases?q=MicMaskWin&amp;expanded=true" target="_blank" rel="noopener">全部电脑版版本与更新说明</a> · 电脑版标签以 win-v 开头，目前都是测试版。</p>
+      </div>
+      <div class="desk-card">
+        <h3 data-i18n="dk.reqH">系统要求</h3>
+        <ul>
+          <li data-i18n="dk.req1">Windows 10 / 11 64 位（x64）</li>
+          <li data-i18n="dk.req2">「按应用抓声音」（直接抓 RVC 等程序的输出）需要 Windows 10 2004（19041）或更新</li>
+          <li data-i18n="dk.req3">手机端：MicMask 2.1 测试版及以上（「传音」页）</li>
+          <li data-i18n="dk.req4">安装包暂未代码签名：首次运行如出现 SmartScreen「未知发布者」，点「更多信息」→「仍要运行」</li>
+        </ul>
+        <h3 data-i18n="dk.vbH">VB-CABLE（虚拟麦克风）</h3>
+        <p data-i18n="dk.vb">要把手机的声音当成电脑麦克风，需要 VB-CABLE：MicMask 把声音播放到「CABLE Input」，聊天 / 游戏里把麦克风选成「CABLE Output」。安装包里原样附带 VB-Audio 官方驱动包，在电脑版「传音」页点「一键安装」即可（需要管理员权限，装完重启电脑）。VB-CABLE 是 VB-Audio Software 的捐赠软件，欢迎到 <a href="https://vb-cable.com" target="_blank" rel="noopener">vb-cable.com</a> 支持作者。</p>
+        <p><a href="/desktop/manual" data-i18n="dk.manual">电脑版使用说明 →</a></p>
+      </div>
+    </div>
+    <p class="desk-teaser not-win" data-i18n="dk.teaser">在 Windows 电脑上打开本页，首屏会直接显示电脑版下载。</p>
+    <p class="desk-teaser only-win"><span data-i18n="dk.isWin">已按你的系统（Windows）显示电脑版。</span> <a class="link" href="?platform=phone" data-plat="phone" data-i18n="plat.toPhone">看手机版</a></p>
+  </div>
+</section>
+
+<!-- ============ how ============ -->
+<section id="how">
+  <div class="wrap">
+    <p class="kicker" data-i18n="how.k">怎么用</p>
+    <h2 data-i18n="how.h">三步，开口就是另一副嗓子</h2>
+    <p class="sub" data-i18n="how.sub">第一次大约几分钟。之后打开 MicMask，点一下「开始变声」就行。</p>
+    <div class="steps">
+      <div class="step">
+        <h3 data-i18n="how.s1t">授权 Shizuku</h3>
+        <p data-i18n="how.s1p">安装并启动 Shizuku，在 MicMask 里点授权。变声会以 shell 身份注入系统麦克风，手机不用 Root。</p>
+      </div>
+      <div class="step">
+        <h3 data-i18n="how.s2t">选或导入音色</h3>
+        <p data-i18n="how.s2p">从内置音色仓库一键下载，或者直接在手机上导入自己的 .pth 模型，可同时带上 .index 检索索引。</p>
+      </div>
+      <div class="step">
+        <h3 data-i18n="how.s3t">打开应用直接说话</h3>
+        <p data-i18n="how.s3p">点「开始变声」，然后照常打开 QQ、微信或游戏开麦。原应用原样使用，不用装进虚拟机。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ features ============ -->
+<section id="features" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="ft.k">能力</p>
+    <h2 data-i18n="ft.h">不 Root、不装虚拟机，声音只在你的手机里变</h2>
+    <p class="sub" data-i18n="ft.sub">从 AI 音色到普通变声、虚拟声卡、文件变声，一个应用全包。</p>
+
+    <div class="grid">
+      <div class="card wide">
+        <h3 data-i18n="ft.root.t">无需 Root</h3>
+        <p data-i18n="ft.root.p">Shizuku 让 MicMask 以 shell 身份工作，把变声后的声音直接注入系统麦克风。不解锁、不刷机。</p>
+        <div class="demo" aria-hidden="true">
+          <div class="chain"><span data-i18n="ft.root.c1">你的麦克风</span><i>→</i><span class="hl">MicMask · shell</span><i>→</i><span data-i18n="ft.root.c3">QQ / 微信 / 游戏</span></div>
+          <div class="chain-note" data-i18n="ft.root.note">Shizuku 注入模式需要 Android 10 及以上</div>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h3 data-i18n="ft.lat.t">低延迟</h3>
+        <p data-i18n="ft.lat.p">流式推理，边说边变。卡顿时可以切到更稳的省电档。</p>
+        <div class="demo" aria-hidden="true">
+          <div class="lat"><b>~300ms</b><span data-i18n="ft.lat.e2e">端到端</span></div>
+          <div class="bars">
+            <div><span data-i18n="ft.lat.syn">合成</span><u style="--w:64%"></u><em>128ms</em></div>
+            <div><span data-i18n="ft.lat.ret">检索</span><u style="--w:4%"></u><em>3ms</em></div>
+          </div>
+        </div>
+        <p class="fineprint" data-i18n="ft.lat.fine">骁龙 8 Gen 3 标准档实测；天玑 9400 / 9500 开 NPU 后与骁龙 8 Gen 3 同档，其他机型可能更高。</p>
+      </div>
+
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3 data-i18n="ft.vm.t">不用虚拟机 / 双开</h3>
+        <p data-i18n="ft.vm.p">QQ、微信、游戏都用手机里原来那一个，不需要装进虚拟机或双开容器，账号环境不变。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h3 data-i18n="ft.local.t">真·本地 AI 推理</h3>
+        <p data-i18n="ft.local.p">RVC 模型经 ONNX Runtime 在手机 CPU 上实时运行。录音不上传，也不经过任何服务器。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg></div>
+        <h3 data-i18n="ft.oss.t">开源免费</h3>
+        <p data-i18n="ft.oss.p">GPL-3.0 协议，代码全部公开在 GitHub。没有付费墙，赞助完全自愿。</p>
+      </div>
+
+      <div class="card wide">
+        <h3 data-i18n="ft.imp.t">手机直接导入 .pth / .index</h3>
+        <p data-i18n="ft.imp.p">训练好的 RVC 权重和检索索引，选中就能导入，App 在本机转换成实时音色，不用电脑。</p>
+        <div class="demo" aria-hidden="true">
+          <div class="files"><span>my_voice.pth</span><span>added_IVF256.index</span></div>
+          <div class="prog"><i></i></div>
+          <div class="prog-cap"><span data-i18n="ft.imp.c1">正在生成标准档 / 省电档</span><span data-i18n="ft.imp.c2">几十秒～一两分钟</span></div>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h3 data-i18n="ft.scope.t">生效范围，自动识别</h3>
+        <p data-i18n="ft.scope.p">默认自动识别：哪个应用开始录音就给哪个变声，不用挑应用。想精确控制，也可以手动只勾选目标应用。</p>
+        <div class="demo apps" aria-hidden="true">
+          <div class="on"><i>Q</i><p>QQ</p><em data-i18n="ft.scope.on">录音中 · 变声中</em></div>
+          <div><i data-i18n="ft.scope.wi">微</i><p data-i18n="ft.scope.w">微信</p><em data-i18n="ft.scope.off">未在录音</em></div>
+          <div><i data-i18n="ft.scope.gi">游</i><p data-i18n="ft.scope.g">游戏</p><em data-i18n="ft.scope.off">未在录音</em></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="ft.basic.t">普通变声与虚拟声卡</h3>
+        <p data-i18n="ft.basic.p">不用 AI 模型的低延迟升降调预设，中端机也轻松；虚拟声卡适合唱歌、直播。</p>
+        <div class="presets" aria-hidden="true">
+          <span data-i18n="ft.basic.p1">原声</span><span class="on" data-i18n="ft.basic.p2">男变女</span><span data-i18n="ft.basic.p3">萝莉</span>
+          <span data-i18n="ft.basic.p4">御姐</span><span data-i18n="ft.basic.p5">大叔</span><span data-i18n="ft.basic.p6">机器人</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="17" cy="7" r="3.5"/><rect x="3" y="11" width="12" height="10" rx="3"/></svg></div>
+        <h3 data-i18n="ft.float.t">悬浮窗</h3>
+        <p data-i18n="ft.float.p">游戏里不用切回来：单击悬浮球切换模式、选预设、看性能，开关耳返和降噪。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3 data-i18n="ft.file.t">文件变声 · TTS · 音效包</h3>
+        <p data-i18n="ft.file.p">整段音频高质量转换，中文文字转语音，内置和自制音效包，一点就送进麦克风。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ screenshots ============ -->
+<section id="shots" class="pt0" hidden>
+  <div class="wrap">
+    <p class="kicker" data-i18n="sh.k">实机截图</p>
+    <h2 data-i18n="sh.h">看看它在手机上的样子</h2>
+    <p class="sub"><span data-i18n="sh.sub">左右滑动查看更多。</span><span class="en-only note">Screenshots show the Chinese UI; the app also supports English.</span></p>
+    <div class="shots" id="shot-row" tabindex="0" aria-label="MicMask 实机截图" data-i18n-attr="aria-label:sh.aria"></div>
+  </div>
+</section>
+
+<!-- ============ privacy ============ -->
+<section id="privacy" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="pv.k">隐私</p>
+    <h2 data-i18n="pv.h">声音去哪儿，说清楚</h2>
+    <p class="sub" data-i18n="pv.sub">MicMask 没有变声服务器。完整说明见 App 内「关于 → 其他 → 隐私说明」。本网站只做匿名访问统计（打开页面、点下载按钮的次数），不设 cookie、不采集个人信息；浏览器开了「请勿跟踪」（DNT）时不统计。</p>
+    <div class="privacy">
+      <div><h3 data-i18n="pv.1t">录音只在本机推理</h3><p data-i18n="pv.1p">录音和模型推理都在你的手机上完成，音频不上传任何服务器，也不经过中转。</p></div>
+      <div><h3 data-i18n="pv.2t">匿名统计可以关</h3><p data-i18n="pv.2p">首次打开时由你选择是否参与匿名统计，之后随时可在设置里关闭。基础统计不含机型信息。</p></div>
+      <div><h3 data-i18n="pv.3t">模型来源与授权自负</h3><p data-i18n="pv.3p">第三方音色模型的来源、授权和相关声音权利，请使用者自行确认，勿用于违法用途。</p></div>
+      <div><h3 data-i18n="pv.4t">日志只在你导出时打包</h3><p data-i18n="pv.4p">日志不会自动上传。需要反馈时由你在 App 里导出，自己决定发给谁。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ manual ============ -->
+<section id="manual" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="mn.k">使用手册</p>
+    <h2 data-i18n="mn.h">详细说明都在这里</h2>
+    <p class="sub" data-i18n="mn.sub">三步上手、运行模式、AI 实时变声、导入音色、传音和常见问题排查，都在使用手册页面，与 App 内「使用教程」是同一份。</p>
+    <div class="cta"><a class="btn" href="/manual/" data-i18n="mn.btn">打开使用手册</a></div>
+  </div>
+</section>
+
+<!-- ============ changelog ============ -->
+<section id="changelog" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="rl.k">更新日志</p>
+    <h2 data-i18n="rl.h">最近更新了什么</h2>
+    <p class="sub" data-i18n="rl.sub">内容同步自 GitHub Releases。</p>
+    <div class="rel" id="rel-list" aria-live="polite"><p class="x-status" data-i18n="rl.loading">正在加载更新日志…</p></div>
+    <p class="rel-more"><a href="https://github.com/Taocrypt/MicMask/releases" target="_blank" rel="noopener" data-i18n="rl.all">查看全部版本</a></p>
+  </div>
+</section>
+
+<!-- ============ sponsors ============ -->
+<section id="sponsors" class="pt0">
+  <div class="wrap">
+    <p class="kicker" data-i18n="sp.k">赞赏墙</p>
+    <h2 data-i18n="sp.h">喜欢 MicMask？请作者喝杯奶茶</h2>
+    <p class="sub" data-i18n="sp.sub">赞助完全自愿，不赞助也能使用全部功能。</p>
+    <div class="spon">
+      <div>
+        <ul class="x-sponsors" id="sponsor-list" aria-live="polite">
+          <li class="empty"><span class="x-status" data-i18n="sp.loading">正在加载赞助者…</span></li>
+        </ul>
+      </div>
+      <div aria-label="赞助" data-i18n-attr="aria-label:sp.aria">
+        <h3 data-i18n="sp.plans">赞助档位</h3>
+        <ul class="x-plans" id="plan-list"></ul>
+        <p data-i18n="sp.via">通过爱发电支持 Taocrypt 持续开发。</p>
+        <p style="margin-top:18px"><a class="btn" href="https://afdian.com/a/taocrypt" target="_blank" rel="noopener" data-i18n="sp.btn">去爱发电赞助</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ faq ============ -->
+<section id="faq" class="pt0">
+  <div class="wrap">
+    <h2 class="center" data-i18n="fq.h">常见问题</h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="fq.1q">需要 ROOT 吗？</summary>
+        <p data-i18n="fq.1a">不需要。MicMask 借助 Shizuku 拿到的 shell 权限工作，手机无需解锁 Bootloader 或刷机。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.2q">对手机有什么要求？</summary>
+        <p data-i18n="fq.2a">64 位 Android 手机，安装需要 Android 8.0 及以上，Shizuku 注入模式需要 Android 10 及以上。AI 实时变声对算力要求较高：骁龙 8 Gen 3、天玑 9400（开 NPU）等旗舰可以跑标准档，中端芯片建议用省电档 0.5 秒。骁龙平台（2.1 起）和天玑平台（2.1.4 起，Android 12 及以上）都可以开 NPU 加速，实测天玑 9400 / 9500 开 NPU 后延迟与骁龙 8 Gen 3 相当；「性能测试」会自动选出本机最快的配置。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.3q">需要把 QQ 装进虚拟机吗？</summary>
+        <p data-i18n="fq.3a">不需要。原应用直接使用，MicMask 自动识别正在录音的目标应用并接管麦克风。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.4q">收费吗？</summary>
+        <p data-i18n="fq.4a">免费，并且以 GPL-3.0 协议开源。赞助完全自愿，不影响任何功能。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.5q">会上传我的声音吗？</summary>
+        <p data-i18n="fq.5a">不会。全部为本地推理，音频不离开你的手机。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.6q">没有 Shizuku 能用吗？</summary>
+        <p data-i18n="fq.6a">可以用普通模式（外放 / 录播回退），但效果有限，实时通话场景仍建议配合 Shizuku。</p>
+      </details>
+      <details>
+        <summary data-i18n="fq.7q">怎么反馈问题？</summary>
+        <p data-i18n="fq.7a">在 App 的日志页导出日志，加 <a class="qq" href="https://qm.qq.com/q/WHDZb3bXws" target="_blank" rel="noopener">QQ 群 780988679</a> 或 <a class="qq" href="https://pd.qq.com/s/0u1o5c1sow?b=9" target="_blank" rel="noopener">腾讯频道 MicMask001</a>，或到 <a href="https://github.com/Taocrypt/MicMask/issues" target="_blank" rel="noopener">GitHub Issues</a> 提交，附上日志更好定位问题。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ closing ============ -->
+<section class="closing">
+  <div class="wrap">
+    <div class="box">
+      <h2 data-i18n="cl.h">现在就换个声音说话</h2>
+      <p class="sub" style="margin:0 auto 30px" data-i18n="cl.sub">免费下载 <span class="mm-ver">2.1.3</span> <span class="mm-chan">正式版</span>，几分钟就能上手。遇到问题欢迎加 <a class="qq" href="https://qm.qq.com/q/WHDZb3bXws" target="_blank" rel="noopener">QQ 群 780988679</a>；群满了可以加 <a class="qq" href="https://pd.qq.com/s/0u1o5c1sow?b=9" target="_blank" rel="noopener">腾讯频道 MicMask001</a>。</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/Taocrypt/MicMask/releases/latest" target="_blank" rel="noopener" data-dl data-i18n="cta.apk">下载 APK</a>
+        <a class="btn ghost" href="https://github.com/Taocrypt/MicMask" target="_blank" rel="noopener" data-i18n="cl.src">查看源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="mark" src="icon.png" alt="" width="26" height="26">MicMask</a>
+    <span>© 2026 MicMask · GPL-3.0</span>
+    <span class="sp"></span>
+    <a href="/resources/" data-i18n="ft2.res">资源下载</a>
+    <a href="https://github.com/Taocrypt/MicMask/issues" target="_blank" rel="noopener">GitHub Issues</a>
+    <a href="https://github.com/Taocrypt/MicMask" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://afdian.com/a/taocrypt" target="_blank" rel="noopener" data-i18n="ft2.afd">爱发电</a>
+    <a href="/en" class="lang-alt" data-lang-toggle data-i18n="ft2.lang">English</a>
+    <p class="legal" data-i18n="ft2.legal">仅供娱乐与学习交流，请勿用于诈骗、冒充他人等违法用途。</p>
+  </div>
+</footer>
+
+<script>
+/* i18n: 中文是页面内原文（单一来源），这里只放英文字典 + 动态文案 */
+(function () {
+  var EN = {
+    "meta.title": "MicMask — Real-time AI voice changer for Android · No root · Free & open source",
+    "meta.desc": "MicMask is a native real-time AI voice changer for Android. It uses Shizuku to inject your new voice straight into the system microphone — no root, no virtual machine. RVC voice models run on your phone, and recordings are never uploaded. Free and open source under GPL-3.0.",
+    "meta.ogLocale": "en_US",
+    "meta.ogTitle": "MicMask · Real-time AI voice changer for Android",
+    "meta.ogDesc": "Swap your voice in real time. No root, no virtual machine — your voice changes on your phone and nowhere else.",
+    "nav.home": "MicMask home",
+    "nav.aria": "Page navigation",
+    "nav.how": "How it works",
+    "nav.features": "Features",
+    "nav.privacy": "Privacy",
+    "nav.module": "Module",
+    "nav.resources": "Downloads",
+    "nav.manual": "Manual",
+    "nav.faq": "FAQ",
+    "nav.download": "Download",
+    "nav.dlWin": "Download for Windows",
+    "nav.desktop": "Windows",
+    "win.lead": "You’re on Windows: MicMask for Windows streams audio to and from the MicMask phone app — use your phone as the PC’s microphone, or send your PC’s changed voice to the phone. Download it right below.",
+    "cta.win": "Download for Windows",
+    "cta.apkPhone": "Android APK",
+    "hero.noteWin": "Windows 10 / 11 64-bit · works with the MicMask phone app · pre-release",
+    "plat.toPhone": "Show the phone version",
+    "dk.k": "Windows",
+    "dk.h": "MicMask for Windows",
+    "dk.sub": "Streams audio to and from MicMask on your phone: use the phone as your PC’s microphone (with VB-CABLE), or send your PC’s audio — your microphone, or the output of RVC / w-okada voice changers — to the phone, which injects it into QQ, WeChat or games. Works over the same Wi-Fi, USB, hotspot or a mesh VPN, always encrypted.",
+    "dk.loading": "Loading the latest version…",
+    "dk.pre": "Pre-release",
+    "dk.msi": "Download MSI (recommended)",
+    "dk.exe": "EXE installer",
+    "dk.sha": "SHA-256 checksums",
+    "dk.shaHow": "To verify, run <code>Get-FileHash file-name -Algorithm SHA256</code> in PowerShell and compare with the value here.",
+    "dk.all": "<a href=\"https://github.com/Taocrypt/MicMask/releases?q=MicMaskWin&amp;expanded=true\" target=\"_blank\" rel=\"noopener\">All Windows versions and release notes</a> · Windows tags start with win-v; all of them are pre-releases for now.",
+    "dk.reqH": "System requirements",
+    "dk.req1": "Windows 10 / 11, 64-bit (x64)",
+    "dk.req2": "Per-app capture (grabbing the output of RVC and similar apps directly) needs Windows 10 2004 (build 19041) or later",
+    "dk.req3": "On the phone: MicMask 2.1 pre-release or later (Stream page)",
+    "dk.req4": "The installer isn’t code-signed yet: if SmartScreen shows “Unknown publisher” on first run, click “More info” → “Run anyway”",
+    "dk.vbH": "VB-CABLE (virtual microphone)",
+    "dk.vb": "To use your phone’s audio as the PC’s microphone you need VB-CABLE: MicMask plays audio into “CABLE Input”, and in your chat app or game you pick “CABLE Output” as the microphone. The installer includes VB-Audio’s official, unmodified driver pack — click “Install” on the Stream page of MicMask for Windows (needs administrator rights; restart afterwards). VB-CABLE is donationware by VB-Audio Software; please support the author at <a href=\"https://vb-cable.com\" target=\"_blank\" rel=\"noopener\">vb-cable.com</a>.",
+    "dk.manual": "MicMask for Windows manual →",
+    "dk.teaser": "Open this page on a Windows PC and the Windows download shows up first.",
+    "dk.isWin": "Showing the Windows version for your system.",
+    "hero.eyebrow": "Free &amp; open source · <span class=\"mm-ver\">2.1.3</span> <span class=\"mm-chan\">stable</span>",
+    "hero.h1": "Swap your voice<br><span class=\"shine\">in real time</span>",
+    "hero.lead": "A native real-time AI voice changer for Android. MicMask uses Shizuku to feed your changed voice straight into the system microphone, while RVC voice models run right on your phone. Open QQ, WeChat or your game as usual — the other side hears your new voice.",
+    "cta.apk": "Download APK",
+    "chan.aria": "Download channel",
+    "chan.stable": "Stable",
+    "chan.beta": "Beta",
+    "chan.tipStable": "Recommended for most people. Fully tested.",
+    "chan.tipBeta": "Beta builds get the newest features but may be unstable and haven’t been tested on every phone. Once installed, the app receives beta updates by default — you can switch back to stable in Settings. Please export logs if anything goes wrong.",
+    "hero.note": "64-bit Android 8.0+ · No root · No virtual machine",
+    "hero.res": "Models, sound packs and Shizuku via cloud drive: Downloads page →",
+    "ft2.res": "Downloads",
+    "ph.title": "AI Voice",
+    "ph.basic": "Basic",
+    "ph.card": "Card",
+    "ph.running": "Running · QQ voice",
+    "ph.scope": "Scope: Auto-detect",
+    "ph.injected": "Injected",
+    "ph.cur": "Current voice",
+    "ph.voice": "Young boy",
+    "ph.e2e": "end-to-end",
+    "ph.syn": "synthesis",
+    "ph.ret": "retrieval",
+    "ph.pitch": "Pitch",
+    "ph.monitor": "Monitor",
+    "ph.nr": "Noise reduction",
+    "ph.hint": "Floating window on · switch in-game",
+    "ph.stop": "Stop Voice Changing",
+    "fl.who": "QQ voice · In call",
+    "fl.bubble": "They hear you as “Young boy”",
+    "fl.who2": "MicMask · Scope",
+    "fl.q": "QQ is using the microphone",
+    "fl.c": "Taken over — voice changer on",
+    "fl.pause": "Pause",
+    "fl.resume": "Resume",
+    "how.k": "How it works",
+    "how.h": "Three steps to a whole new voice",
+    "how.sub": "First-time setup takes a few minutes. After that, just open MicMask and tap Start Voice Changing.",
+    "how.s1t": "Authorize Shizuku",
+    "how.s1p": "Install and start Shizuku, then tap Authorize in MicMask. Your changed voice is injected into the system microphone with shell privileges — no root required.",
+    "how.s2t": "Pick or import a voice",
+    "how.s2p": "Grab a voice from the built-in library in one tap, or import your own .pth model right on the phone, optionally with its .index retrieval file.",
+    "how.s3t": "Open your app and talk",
+    "how.s3p": "Tap Start Voice Changing, then open QQ, WeChat or your game and unmute as usual. Your apps stay exactly as they are — nothing to install in a virtual machine.",
+    "ft.k": "Features",
+    "ft.h": "No root, no virtual machine — your voice changes on your phone and nowhere else",
+    "ft.sub": "AI voices, basic voice effects, a virtual sound card and file conversion, all in one app.",
+    "ft.root.t": "No root needed",
+    "ft.root.p": "Shizuku lets MicMask run with shell privileges and inject the changed voice straight into the system microphone. No bootloader unlock, no flashing.",
+    "ft.root.c1": "Your mic",
+    "ft.root.c3": "QQ / WeChat / games",
+    "ft.root.note": "Shizuku injection requires Android 10 or later",
+    "ft.lat.t": "Low latency",
+    "ft.lat.p": "Streaming inference changes your voice as you speak. If it stutters, switch to the steadier battery saver tier.",
+    "ft.lat.e2e": "end-to-end",
+    "ft.lat.syn": "Synthesis",
+    "ft.lat.ret": "Retrieval",
+    "ft.lat.fine": "Measured on Snapdragon 8 Gen 3, standard tier; Dimensity 9400 / 9500 with the NPU on are in the same class. Latency may be higher on other devices.",
+    "ft.vm.t": "No virtual machine or app cloning",
+    "ft.vm.p": "Use the QQ, WeChat and games already on your phone. No virtual machine or dual-app container, so your accounts and setup stay untouched.",
+    "ft.local.t": "Truly on-device AI",
+    "ft.local.p": "RVC voice models run in real time on your phone’s CPU via ONNX Runtime. Recordings are never uploaded and never touch a server.",
+    "ft.oss.t": "Free &amp; open source",
+    "ft.oss.p": "Licensed under GPL-3.0, with all the code public on GitHub. No paywall — sponsorship is entirely optional.",
+    "ft.imp.t": "Import .pth / .index on your phone",
+    "ft.imp.p": "Pick a trained RVC model and its retrieval index to import them. The app turns them into a real-time voice on the device — no computer needed.",
+    "ft.imp.c1": "Building standard / battery saver tiers",
+    "ft.imp.c2": "30 s – 2 min",
+    "ft.scope.t": "Scope, auto-detected",
+    "ft.scope.p": "By default, whichever app starts recording gets the changed voice — no need to pick apps. Want precise control? Select target apps manually instead.",
+    "ft.scope.on": "Recording · Voice on",
+    "ft.scope.wi": "W",
+    "ft.scope.w": "WeChat",
+    "ft.scope.off": "Not recording",
+    "ft.scope.gi": "G",
+    "ft.scope.g": "Games",
+    "ft.basic.t": "Basic Voice &amp; Virtual Sound Card",
+    "ft.basic.p": "Low-latency pitch presets with no AI model, easy on mid-range phones. The virtual sound card is made for singing and streaming.",
+    "ft.basic.p1": "Original",
+    "ft.basic.p2": "Male→Female",
+    "ft.basic.p3": "Loli",
+    "ft.basic.p4": "Mature female",
+    "ft.basic.p5": "Uncle",
+    "ft.basic.p6": "Robot",
+    "ft.float.t": "Floating window",
+    "ft.float.p": "No need to leave your game: tap the floating ball to switch modes, pick presets, check performance, and toggle monitoring and noise reduction.",
+    "ft.file.t": "File conversion · TTS · Sound packs",
+    "ft.file.p": "Convert whole audio clips in high quality, turn Chinese text into speech, and play built-in or custom sound packs into the mic with one tap.",
+    "sh.k": "Screenshots",
+    "sh.h": "See it on a real phone",
+    "sh.sub": "Swipe to see more.",
+    "sh.aria": "MicMask screenshots",
+    "pv.k": "Privacy",
+    "pv.h": "Where your voice goes, spelled out",
+    "pv.sub": "MicMask has no voice-changing server. For the full details, see About → Other → Privacy notice in the app. This website only keeps anonymous visit counts (page opens and download-button clicks): no cookies, no personal data, and nothing is counted when your browser sends Do Not Track (DNT).",
+    "pv.1t": "Recording stays on your phone",
+    "pv.1p": "Recording and model inference both happen on your phone. Audio is never uploaded to a server or relayed anywhere.",
+    "pv.2t": "Anonymous stats are optional",
+    "pv.2p": "On first launch you choose whether to share anonymous statistics, and you can turn them off in Settings anytime. Basic stats include no device model info.",
+    "pv.3t": "Voice models are your call",
+    "pv.3p": "For third-party voice models, it’s up to you to check the source, the license and any rights to the voice. Don’t use them for anything illegal.",
+    "pv.4t": "Logs leave only when you export them",
+    "pv.4p": "Logs are never uploaded automatically. When you need help, export them from the app and decide who gets them.",
+    "mn.k": "User manual",
+    "mn.h": "Everything in detail",
+    "mn.sub": "Getting started, run modes, live AI voice changing, importing voices, Link and troubleshooting are all on the manual page — the same guide as the in-app tutorial (in Chinese).",
+    "mn.btn": "Open the manual",
+    "rl.k": "Changelog",
+    "rl.h": "What’s new",
+    "rl.sub": "Synced from GitHub Releases.",
+    "rl.loading": "Loading the changelog…",
+    "rl.all": "See all releases",
+    "sp.k": "Sponsors",
+    "sp.h": "Enjoy MicMask? Buy the developer a bubble tea",
+    "sp.sub": "Sponsorship is entirely optional — every feature works without it.",
+    "sp.loading": "Loading sponsors…",
+    "sp.aria": "Sponsor",
+    "sp.plans": "Sponsorship tiers",
+    "sp.via": "Support Taocrypt’s ongoing development on Afdian.",
+    "sp.btn": "Sponsor on Afdian",
+    "fq.h": "FAQ",
+    "fq.1q": "Do I need root?",
+    "fq.1a": "No. MicMask works with the shell privileges granted through Shizuku — no bootloader unlock or flashing required.",
+    "fq.2q": "What phone do I need?",
+    "fq.2a": "A 64-bit Android phone. Installing requires Android 8.0 or later, and Shizuku injection mode requires Android 10 or later. Real-time AI voice changing is compute-heavy: flagships like the Snapdragon 8 Gen 3 or Dimensity 9400 (NPU on) can run the standard tier, while mid-range chips should use the 0.5 s battery saver tier. Snapdragon (since 2.1) and Dimensity (since 2.1.4, Android 12 or later) phones can both use NPU acceleration, and Dimensity 9400 / 9500 with the NPU on measured on par with the Snapdragon 8 Gen 3; the performance test picks the fastest setup for your phone automatically.",
+    "fq.3q": "Do I have to put QQ in a virtual machine?",
+    "fq.3a": "No. Use your apps as they are — MicMask detects which app is recording and takes over its microphone automatically.",
+    "fq.4q": "Does it cost anything?",
+    "fq.4a": "It’s free and open source under GPL-3.0. Sponsorship is entirely optional and doesn’t unlock anything.",
+    "fq.5q": "Is my voice uploaded?",
+    "fq.5a": "No. Everything runs locally — your audio never leaves your phone.",
+    "fq.6q": "Can I use it without Shizuku?",
+    "fq.6a": "Yes, in Normal Mode (speaker playback / record-and-play fallback), but it’s limited. For real-time calls, Shizuku is still recommended.",
+    "fq.7q": "How do I report a problem?",
+    "fq.7a": "Export your logs from the Logs page in the app, then join our <a class=\"qq\" href=\"https://qm.qq.com/q/WHDZb3bXws\" target=\"_blank\" rel=\"noopener\">QQ group 780988679</a> or <a class=\"qq\" href=\"https://pd.qq.com/s/0u1o5c1sow?b=9\" target=\"_blank\" rel=\"noopener\">Tencent QQ Channel MicMask001</a>, or open an issue on <a href=\"https://github.com/Taocrypt/MicMask/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>. Attaching logs helps pin down the problem.",
+    "cl.h": "Start talking in a new voice",
+    "cl.sub": "Download the free <span class=\"mm-ver\">2.1.3</span> <span class=\"mm-chan\">stable</span> release and get going in minutes. Questions? Join our <a class=\"qq\" href=\"https://qm.qq.com/q/WHDZb3bXws\" target=\"_blank\" rel=\"noopener\">QQ group 780988679</a>, or our <a class=\"qq\" href=\"https://pd.qq.com/s/0u1o5c1sow?b=9\" target=\"_blank\" rel=\"noopener\">Tencent QQ Channel MicMask001</a> if the group is full.",
+    "cl.src": "View source",
+    "ft2.afd": "Afdian",
+    "ft2.lang": "中文",
+    "ft2.legal": "For entertainment and learning only. Do not use MicMask for fraud, impersonation or anything else illegal."
+  };
+  // 动态文案（JS 生成的部分），两种语言都在这里
+  var DYN = {
+    zh: { manualFail: '手册加载失败。可以前往 <a class="link" href="{0}" target="_blank" rel="noopener">GitHub 查看使用手册</a>。',
+          toc: "目录", tocAria: "手册目录", more: "展开全文", less: "收起", shotAlt: "MicMask 截图 {0}",
+          noSpon: "还没有赞助者。", first: "成为第一位赞助者", sponFail: "赞助名单暂时无法加载，请稍后再试。",
+          anon: "匿名赞助者", expired: "已过期", langAria: "语言 / Language",
+          relFail: "更新日志暂时无法加载，可以到 GitHub 查看。", pre: "测试版", chStable: "正式版", chPre: "测试版", spSum: "{0} 位赞助者 · 累计 {1}，谢谢你们！", spAll: "全部赞助者（当前 {0} 位 · 历史 {1} 位）", noCur: "暂时没有在期的赞助", commits: "提交 {0} 次", ctTag: "贡献者", ctSum: "{0} 位贡献者，谢谢你们！",
+          dlProbe: "正在测速，挑最快的下载线路…", dlGo: "开始下载 {0}", dlFail: "直链暂时连不上，已打开 GitHub 发布页。",
+          dkFail: "暂时读不到电脑版版本信息，点按钮会打开 GitHub 发布页（标签 win-v 开头）。", dkNone: "电脑版还没有发布。", dkNoSha: "这一版没有提供校验值。" },
+    en: { manualFail: 'Couldn’t load the manual. You can <a class="link" href="{0}" target="_blank" rel="noopener">read it on GitHub</a> instead.',
+          toc: "Contents", tocAria: "Manual contents", more: "Show full manual", less: "Show less", shotAlt: "MicMask screenshot {0}",
+          noSpon: "No sponsors yet.", first: "Be the first sponsor", sponFail: "Couldn’t load the sponsor list. Please try again later.",
+          anon: "Anonymous sponsor", expired: "Expired", langAria: "Language / 语言",
+          relFail: "Couldn’t load the changelog. You can read it on GitHub.", pre: "Pre-release", chStable: "stable", chPre: "pre-release", spSum: "{0} sponsors · {1} in total. Thank you!", spAll: "All sponsors ({0} current · {1} past)", noCur: "No active sponsorships right now", commits: "{0} commits", ctTag: "Contributor", ctSum: "{0} contributors, thank you!",
+          dlProbe: "Testing mirrors to pick the fastest download…", dlGo: "Downloading via {0}", dlFail: "Direct download is unreachable right now, so we opened the GitHub release page.",
+          dkFail: "Couldn’t load the Windows version info. The buttons open the GitHub releases page (tags starting with win-v).", dkNone: "MicMask for Windows hasn’t been released yet.", dkNoSha: "No checksums were published for this version." }
+  };
+  var ZH = {}, listeners = [], cur = "zh";
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var attrNodes = document.querySelectorAll("[data-i18n-attr]");
+  Array.prototype.forEach.call(nodes, function (el) { ZH[el.getAttribute("data-i18n")] = el.innerHTML; });
+  Array.prototype.forEach.call(attrNodes, function (el) {
+    el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
+      var p = pair.split(":"); ZH[p[1]] = el.getAttribute(p[0]);
+    });
+  });
+  function t(k, a) {
+    var v = (DYN[cur] && DYN[cur][k]) != null ? DYN[cur][k] : (cur === "en" && EN[k] != null ? EN[k] : ZH[k]);
+    return v == null ? k : String(v).replace("{0}", a == null ? "" : a);
+  }
+  function apply(l, save) {
+    cur = l === "en" ? "en" : "zh";
+    var root = document.documentElement;
+    root.lang = cur === "en" ? "en" : "zh-CN";
+    Array.prototype.forEach.call(nodes, function (el) {
+      var k = el.getAttribute("data-i18n"), v = cur === "en" ? EN[k] : ZH[k];
+      if (v != null && el.innerHTML !== v) el.innerHTML = v;
+    });
+    Array.prototype.forEach.call(attrNodes, function (el) {
+      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
+        var p = pair.split(":"), v = cur === "en" ? EN[p[1]] : ZH[p[1]];
+        if (v != null) el.setAttribute(p[0], v.replace(/&amp;/g, "&"));
+      });
+    });
+    document.title = (cur === "en" ? EN["meta.title"] : ZH["meta.title"]).replace(/&amp;/g, "&");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (a) {
+      a.setAttribute("aria-current", String(a.getAttribute("data-lang") === cur));
+    });
+    var g = document.querySelector(".lang"); if (g) g.setAttribute("aria-label", t("langAria"));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-toggle]"), function (a) {
+      a.setAttribute("href", cur === "en" ? "/" : "/en");
+      a.setAttribute("lang", cur === "en" ? "zh-CN" : "en");
+    });
+    if (save) {
+      try { localStorage.setItem("micmask-lang", cur); } catch (e) {}
+      // 原地切换后把地址换成该语言的独立地址（/ 或 /en），刷新、分享都停在同一语言
+      try { history.replaceState(null, "", (cur === "en" ? "/en" : "/") + location.hash); } catch (e) {}
+      var hb = document.getElementById("lang-hint"); if (hb) hb.remove();
+    }
+    listeners.forEach(function (fn) { try { fn(cur); } catch (e) {} });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-lang],[data-lang-toggle]");
+    if (!a) return;
+    e.preventDefault();
+    var l = a.hasAttribute("data-lang") ? a.getAttribute("data-lang") : (cur === "en" ? "zh" : "en");
+    if (l !== cur) apply(l, true);
+  });
+  window.MMI18N = { t: t, lang: function () { return cur; }, onChange: function (fn) { listeners.push(fn); } };
+  apply(window.__MM_LANG || "zh", false);
+  // 非中文浏览器打开首页：不自动切换，只在底部给一个去英文版的提示（爬虫看到的标题仍是中文）
+  if (window.__MM_LANG_HINT) {
+    var hb = document.createElement("div");
+    hb.id = "lang-hint"; hb.className = "lang-hint"; hb.lang = "en";
+    hb.innerHTML = '<a href="/en" data-lang="en" hreflang="en">View this page in English →</a><button type="button" aria-label="Close">×</button>';
+    hb.querySelector("button").addEventListener("click", function () {
+      hb.remove(); try { localStorage.setItem("micmask-lang", "zh"); } catch (e) {}
+    });
+    document.body.appendChild(hb);
+  }
+})();
+</script>
+<script>
+
+      (function () {
+        var T = window.MMI18N.t;
+        var MANUAL_RAW = "manual.md";
+        var MANUAL_WEB = "https://github.com/Taocrypt/MicMask/blob/main/docs/manual.md";
+        var BASE_WEB = "https://github.com/Taocrypt/MicMask/blob/main/docs/";
+
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function safeUrl(u) {
+          u = u.trim().replace(/^<|>$/g, "");
+          if (/^(https?:|mailto:)/i.test(u)) return u;
+          if (/^#/.test(u)) return u;
+          if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return "";
+          try { return new URL(u, BASE_WEB).href; } catch (e) { return ""; }
+        }
+        function inline(src) {
+          var codes = [];
+          var s = src.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+          var links = [];
+          s = s.replace(/!?\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, function (_, text, url) {
+            links.push({ text: text, url: safeUrl(url) });
+            return "\u0001" + (links.length - 1) + "\u0001";
+          });
+          s = esc(s);
+          s = fmt(s);
+          s = s.replace(/\u0001(\d+)\u0001/g, function (_, i) {
+            var l = links[+i];
+            var t = fmt(esc(l.text || l.url));
+            if (!l.url) return t;
+            if (l.url.charAt(0) === "#") return '<a href="' + esc(l.url) + '">' + t + "</a>";
+            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+          });
+          s = s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return "<code>" + esc(codes[+i]) + "</code>"; });
+          return s;
+        }
+        function fmt(s) {
+          return s
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+            .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+            .replace(/(^|[^\w_])_([^_\s][^_]*)_(?!\w)/g, "$1<em>$2</em>");
+        }
+        var reList = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+        var reHr = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
+        var reHead = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+        var reFence = /^\s*(```|~~~)/;
+        function splitRow(line) {
+          var t = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+          return t.split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, "|"); });
+        }
+        function isTableSep(line) { return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line || ""); }
+        function startsBlock(line, next) {
+          return reFence.test(line) || reHead.test(line) || reHr.test(line) || /^\s*>/.test(line) || reList.test(line) || (line.indexOf("|") >= 0 && isTableSep(next));
+        }
+        var h2s = [];
+        function blocks(lines) {
+          var out = [], i = 0;
+          while (i < lines.length) {
+            var line = lines[i], m;
+            if (!line.trim()) { i++; continue; }
+            if ((m = line.match(reFence))) {
+              var fence = m[1], code = [];
+              i++;
+              while (i < lines.length && lines[i].trim().indexOf(fence) !== 0) { code.push(lines[i]); i++; }
+              i++;
+              out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>");
+              continue;
+            }
+            if ((m = line.match(reHead))) {
+              var lvl = Math.min(m[1].length, 4), html = inline(m[2]);
+              if (lvl === 2) {
+                var id = "manual-sec-" + (h2s.length + 1);
+                h2s.push({ id: id, html: html });
+                out.push('<h2 id="' + id + '">' + html + "</h2>");
+              } else out.push("<h" + lvl + ">" + html + "</h" + lvl + ">");
+              i++;
+              continue;
+            }
+            if (reHr.test(line)) { out.push("<hr />"); i++; continue; }
+            if (/^\s*>/.test(line)) {
+              var q = [];
+              while (i < lines.length && lines[i].trim() && (/^\s*>/.test(lines[i]) || !startsBlock(lines[i], lines[i + 1]))) {
+                q.push(lines[i].replace(/^\s*>\s?/, ""));
+                i++;
+              }
+              out.push("<blockquote>" + blocks(q) + "</blockquote>");
+              continue;
+            }
+            if (line.indexOf("|") >= 0 && isTableSep(lines[i + 1])) {
+              var head = splitRow(line);
+              var aligns = splitRow(lines[i + 1]).map(function (c) { return /:$/.test(c) ? (/^:/.test(c) ? "center" : "right") : ""; });
+              i += 2;
+              var t = '<div class="x-md-table"><table><thead><tr>';
+              head.forEach(function (c, k) { t += "<th" + (aligns[k] ? ' style="text-align:' + aligns[k] + '"' : "") + ">" + inline(c) + "</th>"; });
+              t += "</tr></thead><tbody>";
+              while (i < lines.length && lines[i].trim() && lines[i].indexOf("|") >= 0) {
+                var cells = splitRow(lines[i]);
+                t += "<tr>";
+                head.forEach(function (_, k) { t += "<td" + (aligns[k] ? ' style="text-align:' + aligns[k] + '"' : "") + ">" + inline(cells[k] || "") + "</td>"; });
+                t += "</tr>";
+                i++;
+              }
+              out.push(t + "</tbody></table></div>");
+              continue;
+            }
+            if ((m = line.match(reList))) {
+              var baseIndent = m[1].length, ordered = /\d/.test(m[2]);
+              var start = ordered ? parseInt(m[2], 10) : 1;
+              var items = [], cur = null;
+              while (i < lines.length) {
+                var l = lines[i], lm = l.match(reList);
+                if (lm && lm[1].length <= baseIndent + 1 && /\d/.test(lm[2]) === ordered) {
+                  cur = [lm[3]];
+                  items.push(cur);
+                  i++;
+                  continue;
+                }
+                if (lm && lm[1].length <= baseIndent + 1) break;
+                if (!l.trim()) {
+                  var nx = lines[i + 1];
+                  if (nx && (/^\s{2,}/.test(nx) || (reList.test(nx) && nx.match(reList)[1].length <= baseIndent + 1 && /\d/.test(nx.match(reList)[2]) === ordered))) { cur.push(""); i++; continue; }
+                  break;
+                }
+                var ind = l.match(/^\s*/)[0].length;
+                if (ind > baseIndent) { cur.push(l.slice(Math.min(ind, baseIndent + 2 + (ordered ? 1 : 0)))); i++; continue; }
+                if (startsBlock(l, lines[i + 1])) break;
+                cur.push(l.trim());
+                i++;
+              }
+              var tag = ordered ? "ol" : "ul";
+              var lh = "<" + tag + (ordered && start !== 1 ? ' start="' + start + '"' : "") + ">";
+              items.forEach(function (it) {
+                var first = [], k = 0;
+                while (k < it.length && it[k].trim() && !(k > 0 && startsBlock(it[k], it[k + 1]))) { first.push(it[k].trim()); k++; }
+                var task = first[0] && first[0].match(/^\[([ xX])\]\s+(.*)$/);
+                if (task) first[0] = (task[1] === " " ? "☐ " : "☑ ") + task[2];
+                lh += "<li>" + inline(first.join(" ")) + (k < it.length ? blocks(it.slice(k)) : "") + "</li>";
+              });
+              out.push(lh + "</" + tag + ">");
+              continue;
+            }
+            var p = [];
+            while (i < lines.length && lines[i].trim() && !(p.length && startsBlock(lines[i], lines[i + 1]))) { p.push(lines[i].trim()); i++; }
+            out.push("<p>" + p.map(inline).join("<br />") + "</p>");
+          }
+          return out.join("\n");
+        }
+
+        function renderManual(md) {
+          h2s = [];
+          var html = blocks(md.replace(/\r\n?/g, "\n").replace(/<!--[\s\S]*?-->/g, "").split("\n"));
+          var box = document.getElementById("manual-box");
+          var tmp = document.createElement("div");
+          tmp.innerHTML = html;
+          // 手册自带的「目录」与页面生成的目录重复：去掉，并把 GitHub 风格锚点映射到本页标题 id
+          Array.prototype.slice.call(tmp.children).forEach(function (el) {
+            if (el.tagName !== "H2" || el.textContent.trim() !== "目录") return;
+            var n = el.nextElementSibling;
+            while (n && n.tagName !== "H2") { var nx = n.nextElementSibling; n.remove(); n = nx; }
+            h2s = h2s.filter(function (h) { return h.id !== el.id; });
+            el.remove();
+          });
+          var slugs = {};
+          Array.prototype.slice.call(tmp.querySelectorAll("h2,h3")).forEach(function (el) {
+            if (!el.id) el.id = "manual-h-" + Math.random().toString(36).slice(2, 8);
+            slugs[el.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-")] = el.id;
+          });
+          Array.prototype.slice.call(tmp.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+            var k = decodeURIComponent(a.getAttribute("href").slice(1)).toLowerCase();
+            if (slugs[k]) a.setAttribute("href", "#" + slugs[k]);
+          });
+          box.innerHTML = "";
+          var toc = null;
+          if (h2s.length) {
+            toc = document.createElement("nav");
+            toc.className = "x-toc";
+            toc.setAttribute("aria-label", T("tocAria"));
+            toc.innerHTML = '<p data-dyn="toc">' + T("toc") + "</p><ol>" + h2s.map(function (h) { return '<li><a class="link" href="#' + h.id + '">' + h.html + "</a></li>"; }).join("") + "</ol>";
+            box.appendChild(toc);
+          }
+          var intro = document.createElement("div");
+          intro.className = "x-md";
+          var rest = document.createElement("div");
+          rest.className = "x-md x-md-rest";
+          rest.id = "manual-rest";
+          var seen = 0, target = intro;
+          while (tmp.firstChild) {
+            var n = tmp.firstChild;
+            if (n.nodeType === 1 && n.tagName === "H2") { seen++; if (seen === 2) target = rest; }
+            target.appendChild(n);
+          }
+          box.appendChild(intro);
+          if (rest.childNodes.length) {
+            rest.hidden = true;
+            box.appendChild(rest);
+            var wrap = document.createElement("div");
+            wrap.className = "links x-manual__more";
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn";
+            btn.setAttribute("aria-controls", "manual-rest");
+            btn.setAttribute("aria-expanded", "false");
+            btn.textContent = T("more");
+            btn.addEventListener("click", function () {
+              var open = rest.hidden;
+              rest.hidden = !open;
+              btn.setAttribute("aria-expanded", String(open));
+              btn.textContent = open ? T("less") : T("more");
+              if (!open) document.getElementById("manual").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            wrap.appendChild(btn);
+            box.appendChild(wrap);
+            window.MMI18N.onChange(function () {
+              btn.textContent = rest.hidden ? T("more") : T("less");
+              toc && toc.setAttribute("aria-label", T("tocAria"));
+              var tp = box.querySelector('[data-dyn="toc"]'); if (tp) tp.textContent = T("toc");
+            });
+            box.addEventListener("click", function (e) {
+              var a = e.target.closest && e.target.closest('a[href^="#"]');
+              if (!a) return;
+              var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+              if (el && rest.contains(el) && rest.hidden) {
+                rest.hidden = false;
+                btn.setAttribute("aria-expanded", "true");
+                btn.textContent = T("less");
+              }
+            });
+          }
+        }
+
+        function manualFailed() {
+          var box = document.getElementById("manual-box");
+          box.innerHTML = '<p class="x-status" id="manual-status"></p>';
+          var st = box.firstChild;
+          function upd() { st.setAttribute("lang", window.MMI18N.lang() === "en" ? "en" : "zh-CN"); st.innerHTML = T("manualFail", MANUAL_WEB); }
+          upd();
+          window.MMI18N.onChange(function () { if (st.isConnected) upd(); });
+        }
+        function loadManual() {
+          fetch(MANUAL_RAW, { cache: "no-cache" })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (md) { if (!md.trim()) throw new Error("empty"); renderManual(md); })
+            .catch(manualFailed);
+        }
+
+        // 截图：按 01–06 顺序，只加载仓库中存在的文件
+        var SHOT_BASE = "screenshots/";
+        function loadShots(names) {
+          var row = document.getElementById("shot-row");
+          var sec = document.getElementById("shots");
+          names.forEach(function (n, k) {
+            var img = document.createElement("img");
+            img.alt = T("shotAlt", k + 1);
+            window.MMI18N.onChange(function () { img.alt = T("shotAlt", k + 1); });
+            img.decoding = "async";
+            var card = document.createElement("div");
+            card.className = "shot";
+            img.width = 1080;
+            img.height = 2340;
+            img.onload = function () { sec.hidden = false; };
+            img.onerror = function () { card.remove(); if (!row.children.length) sec.hidden = true; };
+            img.src = SHOT_BASE + n;
+            card.appendChild(img);
+            row.appendChild(card);
+          });
+        }
+
+        // 文件树 API 只作优化：成功时跳过不存在的文件；失败、限流或结果不完整时直接尝试 raw 地址
+        var ALL_SHOTS = ["01.png", "02.png", "03.png", "04.png", "05.png", "06.png"];
+        var started = false;
+        function loadDirect() {
+          if (started) return;
+          started = true;
+          loadShots(ALL_SHOTS);
+        }
+        loadDirect();
+
+        // 赞赏墙
+        var list = document.getElementById("sponsor-list");
+        var listHost = list.parentNode;
+        var plansEl = document.getElementById("plan-list");
+        function emptySponsors(msg) {
+          list.innerHTML = "";
+          var li = document.createElement("li");
+          li.className = "empty";
+          var s = document.createElement("span");
+          s.textContent = msg;
+          li.appendChild(s);
+          list.appendChild(li);
+          return li;
+        }
+        function firstSponsor() {
+          var li = emptySponsors(T("noSpon"));
+          li.appendChild(document.createElement("br"));
+          var a = document.createElement("a");
+          a.className = "btn ghost";
+          a.style.background = "var(--fill)";
+          a.href = "https://afdian.com/a/taocrypt";
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = T("first");
+          li.appendChild(a);
+        }
+        function num(v) {
+          if (typeof v === "number") return isFinite(v) ? v : 0;
+          var n = parseFloat(String(v == null ? "" : v).replace(/[^\d.\-]/g, ""));
+          return isFinite(n) ? n : 0;
+        }
+        function money(v) {
+          if (v == null || v === "") return "";
+          if (typeof v === "string" && /[^\d.\s]/.test(v)) return v;
+          var n = num(v);
+          return "￥" + (Math.round(n * 100) / 100).toLocaleString("zh-CN");
+        }
+        function tierColor(v) {
+          return v >= 151.2 ? "#E0A030" : v >= 103.2 ? "#E0607A" : v >= 54 ? "#9A6CE0" : v >= 28.2 ? "#4C8DF0" : v >= 15 ? "#2FB39A" : "#8A94A6";
+        }
+        function mmdd(ts) {
+          if (!ts) return "";
+          var d = new Date(ts * 1000);
+          return ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+        }
+        function chip(s, dup) {
+          var c = document.createElement("span");
+          c.className = "dm-chip";
+          c.style.setProperty("--tc", tierColor(s.value));
+          if (dup) c.setAttribute("aria-hidden", "true");
+          var av = document.createElement("span");
+          av.className = "av";
+          av.textContent = Array.from(s.name.replace(/[\s\u3164\u115F\u1160\uFFA0\u200B-\u200D\u2060\uFEFF]+/g, "")).slice(0, 1).join("");
+          if (s.avatar && /^https:\/\//.test(s.avatar)) {
+            var img = new Image();
+            img.alt = ""; img.referrerPolicy = "no-referrer";
+            img.onload = function () { av.textContent = ""; av.appendChild(img); };
+            img.src = s.avatar;
+          }
+          c.appendChild(av);
+          var tx = document.createElement("span"); tx.className = "tx";
+          var l1 = document.createElement("span"); l1.className = "l1";
+          var n = document.createElement("b"); n.textContent = s.name; l1.appendChild(n);
+          if (!s.contributor) c.classList.add("sq");
+          if (s.contributor) { c.classList.add("is-ct"); var tg = document.createElement("i"); tg.className = "ct-tag"; tg.textContent = T("ctTag"); l1.appendChild(tg);
+            if (s.commits) { var k = document.createElement("small"); k.textContent = T("commits", s.commits); l1.appendChild(k); } }
+          else { var m = document.createElement("em"); m.textContent = money(s.amount); l1.appendChild(m); }
+          if (s.last && !s.contributor) { var t = document.createElement("small"); t.textContent = mmdd(s.last); l1.appendChild(t); }
+          tx.appendChild(l1);
+          var rm = String(s.remark || "").trim();
+          if (rm) { var r = document.createElement("span"); r.className = "l2"; r.textContent = rm.length > 80 ? rm.slice(0, 80) + "…" : rm; r.title = rm; tx.appendChild(r); }
+          c.appendChild(tx);
+          return c;
+        }
+        // 赞赏墙弹幕的液态玻璃折射（vendor/liquid-glass.js，MIT）。只有 Chromium 真折射，其余浏览器保留 CSS 磨砂；
+        // 飘屏弹幕数量多、全屏移动，不加折射，只用 CSS 玻璃，避免手机掉帧
+        function glassify(root) {
+          function go() {
+            if (!window.liquidGlass) return;
+            Array.prototype.forEach.call(root.querySelectorAll(".dm-chip"), function (c) {
+              if (c.__lg) return;
+              c.__lg = window.liquidGlass(c, { scale: -36, chroma: 3, border: 0.1, mapBlur: 6, blur: 2, saturate: 1.6, fallbackBlur: 10 });
+            });
+          }
+          if (window.liquidGlass) go(); else window.addEventListener("load", go, { once: true });
+        }
+        var dmBox = null;
+        function renderDanmaku(cur, host) {
+          // 与 App 一致：只放在期赞助者，最近赞助的在前；三条轨道不同速度向左循环，底色按档位区分
+          var lanes = [[], [], []];
+          cur.forEach(function (s, i) { lanes[i % 3].push(s); });
+          var box = document.createElement("div");
+          box.className = "dm";
+          host.appendChild(box);
+          lanes.forEach(function (items, l) {
+            if (!items.length) return;
+            var lane = document.createElement("div");
+            lane.className = "dm-lane";
+            var tr = document.createElement("div");
+            tr.className = "dm-track";
+            lane.appendChild(tr);
+            box.appendChild(lane);
+            // 先铺满一屏宽，再整体复制一份，translateX(-50%) 无缝循环
+            var half = document.createDocumentFragment(), set = [];
+            var w = 0, guard = 0, laneW = Math.max(lane.clientWidth, 320);
+            while ((w < laneW || !set.length) && guard++ < 40) {
+              items.forEach(function (s) { set.push(s); });
+              tr.innerHTML = "";
+              set.forEach(function (s) { tr.appendChild(chip(s)); });
+              w = tr.scrollWidth;
+            }
+            set.forEach(function (s) { tr.appendChild(chip(s, true)); });
+            glassify(tr);
+            var speed = 34 + l * 12; // px/s
+            tr.style.setProperty("--dur", Math.max(8, (tr.scrollWidth / 2) / speed) + "s");
+            tr.style.animationDelay = (-l * 1.3) + "s";
+            // 点一下停住这条轨道（再点或 5 秒后继续）；长按全部加速
+            var hold = 0, press = 0;
+            lane.addEventListener("click", function () {
+              lane.classList.toggle("is-held");
+              clearTimeout(hold);
+              if (lane.classList.contains("is-held")) hold = setTimeout(function () { lane.classList.remove("is-held"); }, 5000);
+            });
+            lane.addEventListener("pointerdown", function () { press = setTimeout(function () { box.querySelectorAll(".dm-lane").forEach(function (x) { x.classList.add("is-fast"); }); }, 450); });
+            ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+              lane.addEventListener(ev, function () { clearTimeout(press); box.querySelectorAll(".dm-lane").forEach(function (x) { x.classList.remove("is-fast"); }); });
+            });
+          });
+        }
+        function pill(s) {
+          var li = document.createElement("li");
+          if (s.expired) li.className = "is-expired";
+          var n = document.createElement("span");
+          n.textContent = s.name;
+          var a = document.createElement("b");
+          a.textContent = money(s.amount);
+          li.appendChild(n);
+          li.appendChild(a);
+          if (s.expired) li.title = T("expired");
+          return li;
+        }
+        function renderSponsors(d) {
+          var plans = Array.isArray(d && d.plans) ? d.plans : [];
+          plansEl.innerHTML = "";
+          plans.forEach(function (p) {
+            if (!p || (!p.title && !p.price)) return;
+            var li = document.createElement("li");
+            li.className = "pill";
+            li.textContent = [p.title, p.price].filter(Boolean).join(" · ");
+            plansEl.appendChild(li);
+          });
+          if (!plansEl.children.length) plansEl.remove();
+          if (dmBox) { dmBox.parentNode.insertBefore(list, dmBox); dmBox.remove(); dmBox = null; }
+          list.hidden = false;
+          var now = Date.now() / 1000;
+          var sp = (Array.isArray(d && d.sponsors) ? d.sponsors : [])
+            .filter(function (s) { return s && typeof s === "object" && s.kind !== "contributor"; })
+            .map(function (s) {
+              var exp = num(s.expire);
+              return { name: s.name ? String(s.name) : T("anon"), amount: s.amount, value: num(s.amount), expired: exp > 0 && exp < now,
+                       avatar: s.avatar ? String(s.avatar) : "", remark: s.remark ? String(s.remark) : "", last: num(s.last) || num(s.since) };
+            });
+          if (!sp.length) { firstSponsor(); return; }
+          var cur = sp.filter(function (s) { return !s.expired; }).sort(function (a, b) { return b.value - a.value; });
+          var past = sp.filter(function (s) { return s.expired; }).sort(function (a, b) { return b.value - a.value; });
+          var total = num(d.total) || sp.reduce(function (x, s) { return x + s.value; }, 0);
+          dmBox = document.createElement("div");
+          list.parentNode.insertBefore(dmBox, list);
+          var sum = document.createElement("p");
+          sum.className = "dm-sum";
+          sum.textContent = T("spSum", num(d.count) || sp.length).replace("{1}", money(total));
+          dmBox.appendChild(sum);
+          if (cur.length) renderDanmaku(cur.slice().sort(function (a, b) { return b.last - a.last; }), dmBox);
+          else { var nc = document.createElement("p"); nc.className = "x-status"; nc.textContent = T("noCur"); dmBox.appendChild(nc); }
+          // 完整名单折叠：在期的在前，过期的在后，各自按金额从高到低
+          var det = document.createElement("details");
+          det.className = "dm-all";
+          var su = document.createElement("summary");
+          su.textContent = T("spAll", cur.length).replace("{1}", past.length);
+          det.appendChild(su);
+          list.innerHTML = "";
+          cur.concat(past).forEach(function (s) { list.appendChild(pill(s)); });
+          det.appendChild(list);
+          dmBox.appendChild(det);
+        }
+        function contribList(d) {
+          // 贡献者：后台手动添加（kind=contributor）+ GitHub 仓库贡献者，同名去重
+          var out = [], seen = {};
+          (Array.isArray(d && d.sponsors) ? d.sponsors : []).forEach(function (s) {
+            if (!s || typeof s !== "object" || s.kind !== "contributor") return;
+            var name = s.name ? String(s.name) : T("anon");
+            seen[name.toLowerCase()] = 1;
+            out.push({ name: name, contributor: true, avatar: s.avatar ? String(s.avatar) : "", remark: s.remark ? String(s.remark) : "" });
+          });
+          (Array.isArray(d && d.contributors) ? d.contributors : []).forEach(function (g) {
+            if (!g || typeof g !== "object") return;
+            var name = String(g.name || g.login || ""); if (!name || seen[name.toLowerCase()]) return;
+            out.push({ name: name, contributor: true, commits: num(g.contributions), avatar: g.avatar_url ? String(g.avatar_url) : "", remark: g.remark ? String(g.remark) : "" });
+          });
+          return out;
+        }
+        function sponsorsNow(d) {
+          var now = Date.now() / 1000;
+          return (Array.isArray(d && d.sponsors) ? d.sponsors : []).filter(function (s) {
+            if (!s || typeof s !== "object" || s.kind === "contributor") return false;
+            var exp = num(s.expire); return !(exp > 0 && exp < now);
+          }).map(function (s) {
+            return { name: s.name ? String(s.name) : T("anon"), amount: s.amount, value: num(s.amount), avatar: s.avatar ? String(s.avatar) : "",
+                     remark: s.remark ? String(s.remark) : "", last: num(s.last) || num(s.since) };
+          });
+        }
+        var ctBox = null;
+        function renderContrib(d) {
+          if (ctBox) { ctBox.remove(); ctBox = null; }
+          var cs = contribList(d); if (!cs.length) return;
+          ctBox = document.createElement("div");
+          ctBox.className = "dm-ct";
+          var p = document.createElement("p"); p.className = "dm-sum"; p.textContent = T("ctSum", cs.length); ctBox.appendChild(p);
+          var w = document.createElement("div"); w.className = "dm-wrap";
+          cs.forEach(function (c) { w.appendChild(chip(c)); });
+          ctBox.appendChild(w);
+          listHost.appendChild(ctBox);
+        }
+        function flyOnce(d) {
+          // 首次打开：在期赞助者 + 贡献者从右到左全屏飘过一遍，不挡点击，结束后移除
+          if (flyOnce.done) return; flyOnce.done = true;
+          if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var items = sponsorsNow(d, true).concat(contribList(d));
+          if (!items.length) return;
+          var box = document.createElement("div");
+          box.className = "dm-fly"; box.setAttribute("aria-hidden", "true");
+          var h = window.innerHeight, rows = Math.max(3, Math.floor((h - 80) / 68)), end = 0;
+          items.forEach(function (s, i) {
+            var c = chip(s, true);
+            var dur = 8 + Math.random() * 4, delay = (i % rows) * 0.25 + Math.floor(i / rows) * 2.2 + Math.random() * 0.4;
+            c.style.top = (40 + (i * 7 % rows) * ((h - 80) / rows)) + "px";
+            c.style.setProperty("--dur", dur.toFixed(2) + "s");
+            c.style.setProperty("--delay", delay.toFixed(2) + "s");
+            end = Math.max(end, dur + delay);
+            box.appendChild(c);
+          });
+          document.body.appendChild(box);
+          setTimeout(function () { box.remove(); }, (end + 0.5) * 1000);
+        }
+        var sponState = null; // null=加载中, false=失败, 对象=数据
+        function sponFailed() { sponState = false; plansEl.remove(); emptySponsors(T("sponFail")); }
+        window.MMI18N.onChange(function () {
+          if (sponState === false) emptySponsors(T("sponFail"));
+          else if (sponState) { renderSponsors(sponState); renderContrib(sponState); }
+        });
+        try {
+          fetch("https://beacon.0666555.xyz/v1/micmask/sponsors", { cache: "no-cache" })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (d) { sponState = d || {}; renderSponsors(sponState); renderContrib(sponState); flyOnce(sponState); })
+            .catch(sponFailed);
+        } catch (e) { sponFailed(); }
+      })();
+    </script>
+<script>
+/* 直链下载：与 App 内更新同一思路——取最新版 APK 地址，直连与镜像并发测速，选最快的直接下载；全失败再打开发布页 */
+(function () {
+  var REL = "https://github.com/Taocrypt/MicMask/releases";
+  var UPDATE_JSON = REL + "/latest/download/update.json";
+  var MIRRORS = ["https://gh-proxy.com", "https://fastgit.cc", "https://ghfile.geekertao.top", "https://tvv.tw", "https://git.yylx.win"];
+  var T = function (k, a) { return window.MMI18N ? window.MMI18N.t(k, a) : k; };
+  function mu(b, u) { return b ? b.replace(/\/+$/, "") + "/" + u : u; }
+  function host(b) { try { return b ? new URL(b).host : "GitHub"; } catch (e) { return b; } }
+  function timeout(ms) { return new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); }); }
+  function json(u, ms) { return Promise.race([fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), timeout(ms)]); }
+  function any(ps) { return new Promise(function (ok, no) { var n = ps.length; if (!n) no(); ps.forEach(function (p) { p.then(ok, function () { if (--n === 0) no(new Error("all failed")); }); }); }); }
+  function apkOf(assets, urlKey) {
+    var a = (assets || []).filter(function (x) { return /\.apk$/.test(x.name); });
+    var b = a.filter(function (x) { return /arm64/.test(x.name); })[0] || a[0];
+    return b ? { name: b.name, url: b[urlKey] } : null;
+  }
+  /* 下载通道：stable=releases/latest（alpha/beta/rc 已标 prerelease，不会出现在这里）；
+     beta=所有发布里最新的一个（与 App 测试通道一致），镜像走 update-feed/beta.json。默认正式版，不记住选择 */
+  var BETA_JSON = REL + "/download/update-feed/beta.json";
+  var chan = "stable", caches = {};
+  function latestApk(ch) {
+    ch = ch || chan;
+    if (caches[ch]) return caches[ch];
+    var api = ch === "beta"
+      ? json("https://api.github.com/repos/Taocrypt/MicMask/releases?per_page=10", 6000).then(function (arr) {
+          var r = (arr || []).filter(function (x) { return !x.draft && x.tag_name !== "update-feed" && !/^(win-v|ts-plugin-v)/.test(x.tag_name); })[0];
+          var x = r && apkOf(r.assets, "browser_download_url"); if (!x) throw 0; x.ver = r.tag_name; return x; })
+      : json("https://api.github.com/repos/Taocrypt/MicMask/releases/latest", 6000).then(function (j) { var x = apkOf(j.assets, "browser_download_url"); if (!x) throw 0; x.ver = j.tag_name; return x; });
+    var feedUrl = ch === "beta" ? BETA_JSON : UPDATE_JSON;
+    var feeds = MIRRORS.map(function (m) { return json(mu(m, feedUrl), 7000).then(function (j) { var x = apkOf(j.assets, "url"); if (!x) throw 0; x.ver = j.tag || j.version; return x; }); });
+    caches[ch] = any([api].concat(feeds)).catch(function (e) { caches[ch] = null; throw e; });
+    return caches[ch];
+  }
+  /* 测速：每条线路读 update.json（小文件，测的是连通与延迟）；GitHub 直连不允许跨域读，用 no-cors 计时 */
+  function probe(b) {
+    var t0 = performance.now();
+    var req = b ? fetch(mu(b, UPDATE_JSON), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+                : fetch(UPDATE_JSON, { cache: "no-store", mode: "no-cors" });
+    return Promise.race([req, timeout(5000)]).then(function () { return { b: b, ms: performance.now() - t0 }; });
+  }
+  function best() {
+    var ps = [null].concat(MIRRORS).map(function (b) { return probe(b).catch(function () { return null; }); });
+    return Promise.all(ps).then(function (rs) {
+      rs = rs.filter(Boolean).sort(function (x, y) { return x.ms - y.ms; });
+      var d = rs.filter(function (r) { return r.b === null; })[0];
+      // 直连只要不比最快的镜像慢太多就优先直连（与 App 一致的偏好）
+      if (d && rs.length && d.ms <= rs[0].ms * 1.5 + 150) return null;
+      return rs.length ? rs[0].b : null;
+    });
+  }
+  var st = document.querySelector(".dl-status");
+  function say(m) { if (st) { st.hidden = !m; st.innerHTML = m || ""; } }
+  var busy = false;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-dl]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (busy) return; busy = true;
+    say(T("dlProbe"));
+    Promise.all([latestApk(), best()]).then(function (r) {
+      var url = mu(r[1], r[0].url);
+      say(T("dlGo", host(r[1])));
+      location.href = url;
+    }).catch(function () {
+      say(T("dlFail"));
+      window.open(chan === "beta" ? REL : REL + "/latest", "_blank", "noopener");
+    }).then(function () { busy = false; setTimeout(function () { say(""); }, 8000); });
+  });
+  /* 页面上的版本号（.mm-ver）跟随 releases/latest（alpha 也不标 prerelease，所以可能是测试版）：先用上次缓存，再取最新版更新；
+     .mm-chan 按版本号是否含 alpha/beta/rc 显示「正式版 / 测试版」；切换语言后重新填 */
+  var vers = {};
+  try { vers.stable = localStorage.getItem("micmask-ver"); vers.beta = localStorage.getItem("micmask-ver-beta"); } catch (e) {}
+  if (vers.stable && /(alpha|beta|rc)/i.test(vers.stable)) vers.stable = null; // 旧缓存可能是 alpha
+  function fill() {
+    var ver = vers[chan];
+    if (!ver) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".mm-ver"), function (el) { if (el.textContent !== ver) el.textContent = ver; });
+    var ch = T(/(alpha|beta|rc)/i.test(ver) ? "chPre" : "chStable");
+    Array.prototype.forEach.call(document.querySelectorAll(".mm-chan"), function (el) { if (el.textContent !== ch) el.textContent = ch; });
+  }
+  function load(ch) {
+    latestApk(ch).then(function (x) {
+      var v = String(x.ver || "").replace(/^v/i, "");
+      if (!/^\d+(\.\d+)+/.test(v)) return;
+      vers[ch] = v; if (ch === chan) fill();
+      try { localStorage.setItem(ch === "beta" ? "micmask-ver-beta" : "micmask-ver", v); } catch (e) {}
+    }).catch(function () {});
+  }
+  function setChan(ch) {
+    chan = ch === "beta" ? "beta" : "stable";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-chan]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-chan") === chan)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-chan-tip]"), function (p) { p.hidden = p.getAttribute("data-chan-tip") !== chan; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (a) { a.href = chan === "beta" ? REL : REL + "/latest"; });
+    fill(); load(chan);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-chan]");
+    if (b) setChan(b.getAttribute("data-chan"));
+  });
+  if (window.MMI18N) window.MMI18N.onChange(fill);
+  setChan("stable");
+})();
+</script>
+<script>
+/* 更新日志：读 GitHub Releases（GitHub 渲染好的 body_html），最近 3 个版本；API 不通时退回最新版 update.json（经镜像） */
+(function () {
+  var box = document.getElementById("rel-list");
+  if (!box) return;
+  var T = function (k, a) { return window.MMI18N ? window.MMI18N.t(k, a) : k; };
+  var MIRRORS = ["https://gh-proxy.com", "https://fastgit.cc", "https://git.yylx.win"];
+  var FEED = "https://github.com/Taocrypt/MicMask/releases/latest/download/update.json";
+  var data = null;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function day(v) { var d = new Date(v); return isNaN(d) ? "" : d.toISOString().slice(0, 10); }
+  function isPre(r) { return r.pre || /(alpha|beta|rc)/i.test(r.tag); }
+  /* body_html 已由 GitHub 清洗；这里只再去掉 script/style/事件属性，并让链接新窗口打开 */
+  function clean(h) {
+    var t = document.createElement("template");
+    t.innerHTML = h || "";
+    t.content.querySelectorAll("script,style,iframe,object,embed,form").forEach(function (n) { n.remove(); });
+    t.content.querySelectorAll("*").forEach(function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+      });
+      if (n.tagName === "A") { n.target = "_blank"; n.rel = "noopener"; }
+    });
+    return t.innerHTML;
+  }
+  function render() {
+    if (!data) return;
+    if (!data.length) { box.innerHTML = '<p class="x-status">' + esc(T("relFail")) + "</p>"; return; }
+    box.innerHTML = "";
+    data.forEach(function (r, i) {
+      var d = document.createElement("details");
+      if (i === 0) d.open = true;
+      d.innerHTML = "<summary><b>" + esc(r.tag) + "</b><span>" + esc(r.date) + "</span>" + (isPre(r) ? "<i>" + esc(T("pre")) + "</i>" : "") + "</summary>" +
+        '<div class="x-md">' + (r.html != null ? clean(r.html) : "<p>" + esc(r.text).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>") + "</p>") + "</div>";
+      box.appendChild(d);
+    });
+  }
+  if (window.MMI18N) window.MMI18N.onChange(render);
+  function viaApi() {
+    return fetch("https://api.github.com/repos/Taocrypt/MicMask/releases?per_page=10", { headers: { Accept: "application/vnd.github.html+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (a) {
+        var l = a.filter(function (r) { return !r.draft && r.tag_name !== "update-feed" && !/^(win-v|ts-plugin-v)/.test(r.tag_name); }).slice(0, 3)
+          .map(function (r) { return { tag: r.tag_name, date: day(r.published_at), pre: r.prerelease, html: r.body_html || "" }; });
+        if (!l.length) throw new Error("empty");
+        return l;
+      });
+  }
+  function viaFeed() {
+    return new Promise(function (ok, no) {
+      var n = MIRRORS.length;
+      MIRRORS.forEach(function (m) {
+        fetch(m + "/" + FEED, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (j) {
+            var notes = String(j.notes || "").replace(/^\s*(最低支持版本|min(imum)?[ _]supported[ _]version)\s*[:：].*$/gim, "").trim();
+            ok([{ tag: j.tag || ("v" + j.version), date: "", text: notes }]);
+          })
+          .catch(function () { if (--n === 0) no(); });
+      });
+    });
+  }
+  viaApi().catch(viaFeed).then(function (l) { data = l; }, function () { data = []; }).then(render);
+})();
+</script>
+<script>
+/* 电脑版下载：GitHub API 取 win-v 开头的最新发布（MSI / EXE、大小、SHA-256 取 API 的 digest，没有就读 SHA256SUMS.txt）；
+   API 不通时读 update-feed/win-beta.json（镜像）。按钮点击与手机 APK 一样：直连与镜像测速，选最快的线路下载。
+   非 Windows 访客把本节挪到常见问题前（首屏留给手机版） */
+(function () {
+  var sec = document.getElementById("desktop");
+  if (!sec) return;
+  var plat = window.__MM_PLATFORM || "phone";
+  if (plat !== "win") { var faq = document.getElementById("faq"); if (faq) faq.parentNode.insertBefore(sec, faq); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-plat]");
+    if (!a) return;
+    e.preventDefault();
+    try { localStorage.setItem("micmask-platform", a.getAttribute("data-plat")); } catch (x) {}
+    location.href = location.pathname + location.hash;
+  });
+  var T = function (k, a) { return window.MMI18N ? window.MMI18N.t(k, a) : k; };
+  var REL = "https://github.com/Taocrypt/MicMask/releases";
+  var FEED = REL + "/download/update-feed/win-beta.json";
+  var MIRRORS = ["https://gh-proxy.com", "https://fastgit.cc", "https://ghfile.geekertao.top", "https://tvv.tw", "https://git.yylx.win"];
+  function mu(b, u) { return b ? b.replace(/\/+$/, "") + "/" + u : u; }
+  function host(b) { try { return b ? new URL(b).host : "GitHub"; } catch (e) { return b; } }
+  function timeout(ms) { return new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); }); }
+  function get(u, ms, asText) { return Promise.race([fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return asText ? r.text() : r.json(); }), timeout(ms)]); }
+  function any(ps) { return new Promise(function (ok, no) { var n = ps.length; if (!n) no(); ps.forEach(function (p) { p.then(ok, function () { if (--n === 0) no(new Error("all failed")); }); }); }); }
+  function $(id) { return document.getElementById(id); }
+  function mb(n) { return n > 0 ? (n / 1048576).toFixed(1) + " MB" : ""; }
+  function pick(list) {
+    var msi = list.filter(function (a) { return /\.msi$/i.test(a.name); })[0];
+    var exe = list.filter(function (a) { return /\.exe$/i.test(a.name); })[0];
+    var sums = list.filter(function (a) { return /^SHA256SUMS\.txt$/i.test(a.name); })[0];
+    return { msi: msi, exe: exe, sums: sums };
+  }
+  function viaApi() {
+    return get("https://api.github.com/repos/Taocrypt/MicMask/releases?per_page=30", 7000).then(function (arr) {
+      var r = (arr || []).filter(function (x) { return !x.draft && /^win-v/.test(x.tag_name); })
+        .sort(function (a, b) { return String(b.published_at).localeCompare(String(a.published_at)); })[0];
+      if (!r) return null;
+      var as = (r.assets || []).map(function (a) { return { name: a.name, url: a.browser_download_url, size: a.size, sha: /^sha256:/.test(a.digest || "") ? a.digest.slice(7) : "" }; });
+      return { tag: r.tag_name, pre: r.prerelease, date: String(r.published_at || "").slice(0, 10), assets: as };
+    });
+  }
+  function viaFeed() {
+    return any(MIRRORS.map(function (m) {
+      return get(mu(m, FEED), 8000).then(function (j) {
+        if (!j || !/^win-v/.test(j.tag || "")) throw 0;
+        return { tag: j.tag, pre: /(alpha|beta|rc|dev)/i.test(j.version || ""), date: String(j.published_at || "").slice(0, 10), mirror: m,
+          assets: (j.assets || []).map(function (a) { return { name: a.name, url: a.url, size: a.size, sha: "" }; }) };
+      });
+    }));
+  }
+  /* SHA256SUMS.txt：GitHub 下载地址不允许网页跨域读，经镜像读（镜像只是转发，值与 Release 一致；页面也同时给出 GitHub 链接） */
+  function sumsOf(rel, f) {
+    if (!f.sums) return Promise.resolve({});
+    return any(MIRRORS.map(function (m) { return get(mu(m, f.sums.url), 8000, true); })).then(function (t) {
+      var o = {};
+      String(t).split(/\r?\n/).forEach(function (l) { var p = l.trim().split(/\s+/); if (p.length >= 2 && /^[0-9a-f]{64}$/i.test(p[0])) o[p[p.length - 1].replace(/^\*/, "")] = p[0].toLowerCase(); });
+      return o;
+    }).catch(function () { return {}; });
+  }
+  var cur = null;
+  function render() {
+    var st = $("desk-st");
+    if (cur === null) return;
+    if (cur === false) { $("desk-ver").textContent = ""; st.hidden = false; st.textContent = T("dkFail"); return; }
+    if (!cur) { $("desk-ver").textContent = ""; st.hidden = false; st.textContent = T("dkNone"); return; }
+    $("desk-ver").removeAttribute("data-i18n");
+    $("desk-ver").textContent = "v" + cur.tag.replace(/^win-v/, "");
+    $("desk-pre").hidden = !cur.pre;
+    $("desk-date").textContent = cur.date;
+    var f = pick(cur.assets);
+    if (f.msi) { $("desk-msi").href = f.msi.url; $("desk-msi").setAttribute("data-desk-url", f.msi.url); $("desk-msi-size").textContent = mb(f.msi.size); }
+    if (f.exe) { $("desk-exe").href = f.exe.url; $("desk-exe").setAttribute("data-desk-url", f.exe.url); $("desk-exe-size").textContent = mb(f.exe.size); }
+    var box = $("desk-sha"), shaBox = $("desk-sha-box");
+    function fill(map) {
+      var rows = [f.msi, f.exe].filter(Boolean).map(function (a) { return { n: a.name, h: a.sha || map[a.name] || "" }; }).filter(function (r) { return r.h; });
+      shaBox.hidden = false;
+      box.innerHTML = rows.length ? rows.map(function (r) { return "<code><b>" + r.n.replace(/[<&]/g, "") + "</b><br>" + r.h + "</code>"; }).join("") : "<p>" + T("dkNoSha") + "</p>";
+    }
+    var have = [f.msi, f.exe].filter(Boolean).every(function (a) { return a.sha; });
+    if (have) fill({}); else sumsOf(cur, f).then(fill);
+  }
+  viaApi().then(function (r) { return r || 0; }, function () { return viaFeed(); })
+    .then(function (r) { cur = r; render(); }, function () { cur = false; render(); });
+  if (window.MMI18N) window.MMI18N.onChange(function () { if (cur !== null) render(); });
+  /* 点击下载：直连与镜像测速（测的是 update-feed 小文件的连通与延迟），选最快的线路 */
+  function probe(b) {
+    var t0 = performance.now();
+    var req = b ? fetch(mu(b, FEED), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }) : fetch(FEED, { cache: "no-store", mode: "no-cors" });
+    return Promise.race([req, timeout(5000)]).then(function () { return { b: b, ms: performance.now() - t0 }; });
+  }
+  function best() {
+    return Promise.all([null].concat(MIRRORS).map(function (b) { return probe(b).catch(function () { return null; }); })).then(function (rs) {
+      rs = rs.filter(Boolean).sort(function (x, y) { return x.ms - y.ms; });
+      var d = rs.filter(function (r) { return r.b === null; })[0];
+      if (d && rs.length && d.ms <= rs[0].ms * 1.5 + 150) return null;
+      return rs.length ? rs[0].b : null;
+    });
+  }
+  var busy = false;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-desk-url]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (busy) return; busy = true;
+    var st = $("desk-st"); st.hidden = false; st.textContent = T("dlProbe");
+    best().then(function (b) { st.textContent = T("dlGo", host(b)); location.href = mu(b, a.getAttribute("data-desk-url")); })
+      .catch(function () { location.href = a.getAttribute("data-desk-url"); })
+      .then(function () { busy = false; setTimeout(function () { st.hidden = true; }, 8000); });
+  });
+})();
+</script>
+<script>
+/* 匿名访问统计（Beacon，app=micmask，渠道 ch=web）：只报「打开页面」和「点下载按钮」两类事件。
+   不设 cookie、不用 localStorage；标识是每个标签页会话随机生成的 ID（存 sessionStorage，关掉标签页就没了），
+   不采集 IP（服务端只用于限速、不落库）、机型、来源页等个人信息。浏览器开了「请勿跟踪」(DNT) 或 GPC 时一律不发。
+   接口与 client_key 见 Beacon 文档 §3.2 / §3.5（POST /v1/<app>/events，?k= 传 key，text/plain 免预检）。 */
+(function () {
+  try {
+    var n = navigator, w = window;
+    if (n.doNotTrack === "1" || n.doNotTrack === "yes" || w.doNotTrack === "1" || n.msDoNotTrack === "1" || n.globalPrivacyControl === true) return;
+    if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || location.protocol === "file:") return;
+    var URL_EV = "https://beacon.0666555.xyz/v1/micmask/events?k=bk_hdeeWT4DKB8sC2nS0vXKr97F";
+    var sid;
+    try { sid = sessionStorage.getItem("mm-bsid"); } catch (e) {}
+    if (!sid || !/^[A-Za-z0-9_-]{16,64}$/.test(sid)) {
+      var b = new Uint8Array(16); (w.crypto || w.msCrypto).getRandomValues(b);
+      sid = "w" + Array.prototype.map.call(b, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+      try { sessionStorage.setItem("mm-bsid", sid); } catch (e) {}
+    }
+    var page = /\/en(\.html)?$/.test(location.pathname) ? "en" : "zh";
+    function send(name, p) {
+      var body = JSON.stringify({ iid: sid, sid: sid, ch: "web", os: "Web", lang: (document.documentElement.lang || "").slice(0, 16), ev: [{ n: name, p: p || {} }] });
+      try {
+        if (n.sendBeacon && n.sendBeacon(URL_EV, new Blob([body], { type: "text/plain" }))) return;
+      } catch (e) {}
+      try { fetch(URL_EV, { method: "POST", body: body, keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (e) {}
+    }
+    send("$launch", { page: page });
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest("[data-dl],#desk-msi,#desk-exe");
+      if (!a) return;
+      var sec = a.closest("section"), pos = (sec && (sec.id || sec.className.split(" ")[0])) || "nav";
+      var t = a.id === "desk-msi" ? "win_msi" : a.id === "desk-exe" ? "win_exe" : "android";
+      var chan = (document.querySelector("[data-chan][aria-checked=true]") || {}).getAttribute ? document.querySelector("[data-chan][aria-checked=true]").getAttribute("data-chan") : "";
+      send("download_click", { target: t, pos: String(pos).slice(0, 32), chan: chan || "stable", page: page });
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<script>
+/* 模块下载已移到独立页面 /module/：旧链接 /#module、/en#module 跳过去 */
+if (location.hash === "#module") location.replace("/module/" + (/^\/en/.test(location.pathname) ? "?lang=en" : ""));
+else if (location.hash === "#manual") location.replace("/manual/");
+</script>
+<script>
+/* QQ 群 / 腾讯频道：手机上先唤起 QQ（与 App 内同一套链接），1.6 s 内页面没切走就打开原网页；电脑上直接打开网页 */
+(function () {
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+  var GROUP = "780988679";
+  function scheme(href) {
+    if (/^https:\/\/qm\.qq\.com\//.test(href)) return "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=" + GROUP + "&card_type=group&source=qrcode";
+    if (/^https:\/\/pd\.qq\.com\//.test(href)) {
+      var b64 = btoa(href);
+      return "mqqapi://forward/url?" + encodeURIComponent("src_type=web&version=1&url_prefix=" + b64 + "&t=" + Date.now()) + "&plg_auth=1";
+    }
+    return null;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.qq");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var href = a.href, s = scheme(href);
+    if (!s) return;
+    e.preventDefault();
+    var left = false, onHide = function () { if (document.hidden) left = true; };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    location.href = s;
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+      if (!left && !document.hidden) location.href = href;
+    }, 1600);
+  });
+})();
+</script>
+</body>
+</html>
